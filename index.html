@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cermin Ajaib Diriku — Tema Diriku (4 & 6 Tahun)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Trebuchet MS", "Segoe UI Rounded", "Comic Sans MS", "Segoe UI", system-ui, sans-serif;
+      color: #2F3640;
+      overflow-x: hidden;
+    }
+
+    /* Palet Warna Nyaman di Mata (Soft Warm Storybook — Tanpa Neon Menusuk) */
+    .storybook-bg {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #E8F4FA 0%, #F5F8F1 48%, #FDF6E9 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .deco-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(2px);
+    }
+    .orb-1 { width: 260px; height: 260px; top: -70px; left: -70px; background: rgba(169, 214, 229, 0.35); }
+    .orb-2 { width: 300px; height: 300px; bottom: -90px; right: -80px; background: rgba(247, 217, 179, 0.38); }
+    .orb-3 { width: 200px; height: 200px; top: 38%; right: -60px; background: rgba(186, 224, 200, 0.32); }
+
+    /* Bingkai Cermin Ajaib */
+    .magic-mirror-frame {
+      background: linear-gradient(145deg, #F6D78B, #E7BA5A 48%, #F4DF9F);
+      padding: 10px;
+      border-radius: 44% 44% 40% 40% / 34% 34% 30% 30%;
+      box-shadow: 0 12px 28px rgba(173, 134, 62, 0.22), inset 0 2px 6px rgba(255, 255, 255, 0.7);
+      position: relative;
+    }
+    .magic-mirror-glass {
+      background: linear-gradient(160deg, #F8FCFF 0%, #E7F3FA 60%, #F4F9F4 100%);
+      border-radius: 42% 42% 38% 38% / 32% 32% 28% 28%;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      position: relative;
+      overflow: hidden;
+    }
+    .magic-mirror-glass::after {
+      content: "";
+      position: absolute;
+      top: -15%;
+      left: -35%;
+      width: 55%;
+      height: 130%;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    /* Hit Area Minimal 64x64px & Tombol Lembut Tactile */
+    .tap-target {
+      min-width: 64px;
+      min-height: 64px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .tap-target:hover { transform: translateY(-2px); }
+    .tap-target:active { transform: translateY(3px); }
+
+    .btn-warm-sage {
+      background: linear-gradient(180deg, #6BBF8E, #4FA373);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #397D56;
+    }
+    .btn-warm-sage:active { box-shadow: 0 2px 0 #397D56; }
+
+    .btn-warm-sky {
+      background: linear-gradient(180deg, #6EB2DD, #4E93C2);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #377099;
+    }
+    .btn-warm-sky:active { box-shadow: 0 2px 0 #377099; }
+
+    .btn-warm-peach {
+      background: linear-gradient(180deg, #F0A16A, #DE8247);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #B3602C;
+    }
+    .btn-warm-peach:active { box-shadow: 0 2px 0 #B3602C; }
+
+    .btn-warm-lavender {
+      background: linear-gradient(180deg, #9E8CE0, #7E6BC9);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #5C4B9E;
+    }
+    .btn-warm-lavender:active { box-shadow: 0 2px 0 #5C4B9E; }
+
+    .btn-warm-butter {
+      background: linear-gradient(180deg, #F9DF8B, #E8C55A);
+      color: #544012;
+      box-shadow: 0 5px 0 #BD9A34;
+    }
+    .btn-warm-butter:active { box-shadow: 0 2px 0 #BD9A34; }
+
+    .soft-panel {
+      background: rgba(255, 253, 248, 0.94);
+      border: 3px solid #EFE7D8;
+      box-shadow: 0 10px 26px rgba(72, 84, 96, 0.08);
+    }
+
+    /* Animasi Halus & Ramah Anak */
+    @keyframes gentlePop {
+      from { transform: scale(0.86); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes gentleNod {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-10px) scale(1.05); }
+    }
+    @keyframes softWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-1.5deg); }
+      75% { transform: translateX(6px) rotate(1.5deg); }
+    }
+    @keyframes noteFloat {
+      0% { transform: translateY(0) scale(0.75); opacity: 1; }
+      100% { transform: translateY(-54px) scale(1.25); opacity: 0; }
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .anim-pop { animation: gentlePop 0.3s ease; }
+    .anim-nod { animation: gentleNod 0.5s ease; }
+    .anim-wobble { animation: softWobble 0.45s ease; }
+
+    .float-note {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.8rem;
+      z-index: 90;
+      animation: noteFloat 0.95s ease-out forwards;
+    }
+
+    .sound-bar {
+      width: 6px;
+      border-radius: 999px;
+      background: #4FA373;
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: gentlePop 0.28s ease; }
+
+    /* Drag & Snap Wajah (Stage 1 Usia 4) */
+    .face-drop-zone {
+      position: relative;
+      width: 240px;
+      height: 265px;
+      touch-action: none;
+    }
+    .face-ghost {
+      border: 2.5px dashed rgba(112, 134, 152, 0.45);
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 18px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .face-ghost.near {
+      border-color: #4FA373;
+      background: rgba(107, 191, 142, 0.22);
+      transform: scale(1.06);
+    }
+    .face-ghost.filled {
+      border-color: transparent;
+      background: transparent;
+    }
+    .drag-proxy {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.15);
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.18));
+    }
+
+    .streak-pill {
+      transition: all 0.25s ease;
+    }
+
+    /* Storybook Art & Sparkle Polish */
+    .sky-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: twinkleFloat 4.8s ease-in-out infinite;
+    }
+    @keyframes twinkleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-10px) scale(1.18); opacity: 0.68; }
+    }
+    .art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .art-hero-mirror, .art-badge-img {
+      border-radius: 50%;
+    }
+    .art-round {
+      border-radius: 22px;
+    }
+    .art-scene {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(47, 54, 64, 0.14);
+      object-fit: cover;
+    }
+    .art-scene-lg {
+      width: 176px;
+      height: 176px;
+      border-radius: 26px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 22px rgba(47, 54, 64, 0.15);
+      object-fit: cover;
+    }
+    .story-portrait-frame {
+      width: 136px;
+      height: 136px;
+      border-radius: 26px;
+      padding: 4px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(47, 54, 64, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="m-0 p-0">
+  <div class="storybook-bg pb-10">
+    <div class="deco-orb orb-1" aria-hidden="true"></div>
+    <div class="deco-orb orb-2" aria-hidden="true"></div>
+    <div class="deco-orb orb-3" aria-hidden="true"></div>
+    <span class="sky-sparkle text-2xl text-[#E5B952]" style="top:12%;left:8%;animation-delay:0s;" aria-hidden="true">✦</span>
+    <span class="sky-sparkle text-xl text-[#F0A16A]" style="top:20%;right:10%;animation-delay:1.2s;" aria-hidden="true">✦</span>
+    <span class="sky-sparkle text-2xl text-[#6EB2DD]" style="top:56%;right:6%;animation-delay:2s;" aria-hidden="true">♪</span>
+    <span class="sky-sparkle text-xl text-[#6BBF8E]" style="bottom:16%;left:9%;animation-delay:0.9s;" aria-hidden="true">✦</span>
+    <span class="sky-sparkle text-2xl text-[#9E8CE0]" style="top:38%;left:4%;animation-delay:1.6s;" aria-hidden="true">♫</span>
+
+    <!-- =================================================================== -->
+    <!-- BAR ATAS (Aksesibilitas: Mute Khusus BGM terpisah dari VO/Skor)     -->
+    <!-- =================================================================== -->
+    <header class="relative z-20 max-w-4xl mx-auto px-3 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="nav-home" class="hidden tap-target bg-white/95 border-2 border-[#E2D9C8] rounded-2xl px-3.5 py-2 font-extrabold text-sm sm:text-base text-slate-700 shadow-sm flex items-center gap-1.5">
+          🏠 <span class="hidden sm:inline">Pilih Usia</span>
+        </button>
+        <div id="age-chip" class="hidden bg-white/90 border-2 border-[#E2D9C8] rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm text-slate-700">
+          Jalur 4 Tahun
+        </div>
+      </div>
+
+      <!-- Indikator Skor Suara Mikro (Harmonic Tap / Melody Streak) -->
+      <div id="audio-score-hud" class="hidden bg-[#FFF9E6] border-2 border-[#EED286] rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-sm">
+        <span class="text-lg">🎵</span>
+        <span id="hud-score-label" class="font-extrabold text-xs sm:text-sm text-[#6E5216]">0 Nada Hangat</span>
+        <span id="hud-layer-badge" class="hidden bg-[#EFEAFC] text-[#5C4B9E] text-xs font-extrabold px-2 py-0.5 rounded-full">Marimba</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Tombol Mute Khusus BGM (agar skor suara & VO tetap terdengar) -->
+        <button id="btn-bgm" class="tap-target bg-white/95 border-2 border-[#DCE7DF] rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm text-slate-700 shadow-sm flex items-center gap-1.5" title="Nyalakan/Matikan Musik Latar (BGM)">
+          🎶 <span id="bgm-text" class="hidden sm:inline">BGM Mati</span>
+        </button>
+        <button id="btn-vo" class="tap-target bg-[#EBF7F0] border-2 border-[#9AD2B2] rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm text-[#286643] shadow-sm flex items-center gap-1.5" title="Suara Narator & Skor Suara">
+          🔊 <span id="vo-text" class="hidden sm:inline">Suara Aktif</span>
+        </button>
+        <button id="btn-parent-menu" class="tap-target bg-white/95 border-2 border-[#E2D9C8] rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm text-slate-700 shadow-sm flex items-center gap-1" title="Menu Guru & Orang Tua">
+          ⚙️ <span class="hidden md:inline">Guru/Ortu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- KONTAINER LAYAR UTAMA                                               -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-3 pt-1">
+
+      <!-- 1. LAYAR PILIH JALUR (home_age_select) -->
+      <section id="screen-home_age_select" class="screen active">
+        <div class="soft-panel rounded-[32px] p-5 sm:p-8 text-center">
+          <div class="inline-flex items-center gap-2 bg-[#E8F3EC] text-[#2F6F4B] border border-[#BFE0CB] px-4 py-1.5 rounded-full font-extrabold text-xs sm:text-sm mb-3">
+            ✨ Tema: Diriku • Identitas, Tubuh, Panca Indra, Emosi & Kebiasaan Sehat
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-[#2F3640] tracking-tight my-1">
+            Cermin Ajaib <span class="text-[#4FA373]">Diriku</span>
+          </h1>
+          <p class="text-slate-600 font-bold text-sm sm:text-lg max-w-xl mx-auto mb-5">
+            Pilih jalur sesuai usia anak untuk memulai pemanasan cermin dan petualangan mengenal diri!
+          </p>
+
+          <!-- Cermin Ajaib Mini Pembuka (Ilustrasi Storybook) -->
+          <div class="flex justify-center mb-6">
+            <button id="home-mirror-btn" class="magic-mirror-frame w-48 h-52 tap-target" aria-label="Ketuk Cermin Ajaib untuk menyapa">
+              <div class="magic-mirror-glass w-full h-full flex flex-col items-center justify-center p-1.5">
+                <div id="home-mirror-face" class="w-36 h-36 rounded-full overflow-hidden flex items-center justify-center"></div>
+                <span class="text-xs font-extrabold text-[#4A7696] mt-0.5 bg-white/85 px-2.5 py-0.5 rounded-full">✨ Ketuk Cermin!</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- 2 Kartu Jalur Usia Besar (Ilustrasi Storybook + Hit-area luas) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            <!-- Jalur 4 Tahun -->
+            <button id="select-age-4" class="tap-target text-left rounded-[28px] p-5 bg-[#FFF7EC] border-3 border-[#F3CFA7] shadow-md flex flex-col gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="story-portrait-frame">
+                  <img src="assets/images/age4-avatar.jpg?v=2" alt="Ilustrasi Anak Laki-laki Usia 4 Tahun" class="art-img art-round" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="self-start bg-[#F0A16A] text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full">Jalur 4 Tahun</span>
+                  <h2 class="text-xl sm:text-2xl font-black text-[#5C3D24] leading-tight">Eksplorasi Diriku</h2>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-[#7A5A3E] leading-snug">
+                Pemanasan <em>Intip &amp; Tiru Ekspresi</em>, Kartu Nama <strong>Khalid</strong>, susun wajah, <strong>tebak huruf awal</strong>, <strong>berhitung 1–5</strong>, panca indra &amp; merawat diri!
+              </p>
+              <div class="mt-auto pt-1">
+                <span class="inline-flex items-center gap-2 btn-warm-peach px-5 py-2.5 rounded-2xl font-black text-base">
+                  🪞 Mulai Jalur 4 Tahun
+                </span>
+              </div>
+            </button>
+
+            <!-- Jalur 6 Tahun -->
+            <button id="select-age-6" class="tap-target text-left rounded-[28px] p-5 bg-[#EEF7FC] border-3 border-[#B4D8EE] shadow-md flex flex-col gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="story-portrait-frame">
+                  <img src="assets/images/age6-avatar.jpg?v=2" alt="Ilustrasi Anak Perempuan Usia 6 Tahun Siap SD" class="art-img art-round" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="self-start bg-[#4E93C2] text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full">Jalur 6 Tahun • SD</span>
+                  <h2 class="text-xl sm:text-2xl font-black text-[#244A66] leading-tight">Misi Diriku Siap SD</h2>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-[#466B85] leading-snug">
+                Pemanasan <em>Tiru Ekspresi</em>, Kartu <strong>Kaysa</strong>, lalu kuis <strong>Pilihan Ganda A–D</strong> literasi, berhitung cerita, logika &amp; emosi!
+              </p>
+              <div class="mt-auto pt-1">
+                <span class="inline-flex items-center gap-2 btn-warm-sky px-5 py-2.5 rounded-2xl font-black text-base">
+                  🔎 Mulai Jalur 6 Tahun
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LAYAR AKTIVITAS (dipakai oleh warmup_4, warmup_6, stage_1..3) -->
+      <section id="screen-play" class="screen">
+        <!-- Strip Progres Tahap + Tombol Kembali & Ulangi -->
+        <div class="soft-panel rounded-3xl px-3.5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btn-prev-stage" class="tap-target bg-white border-2 border-[#DFD5C3] rounded-2xl px-3.5 py-2 font-black text-xs sm:text-sm text-slate-700 shadow-sm flex items-center gap-1" title="Kembali ke tahap sebelumnya">
+              ⬅️ <span>Kembali</span>
+            </button>
+            <button id="btn-restart-stage" class="tap-target bg-[#FFF8E6] border-2 border-[#EAD08C] rounded-2xl px-3.5 py-2 font-black text-xs sm:text-sm text-[#6B4E0D] shadow-sm flex items-center gap-1" title="Ulangi tahap ini dari awal">
+              🔄 <span>Ulangi</span>
+            </button>
+            <span id="stage-badge" class="bg-[#4FA373] text-white font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-full">Pemanasan</span>
+            <span id="stage-title" class="font-black text-sm sm:text-base text-slate-700">Intip & Tiru Wajah</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Timer Opsional Khusus Usia 6 Tahun (bisa dimatikan di menu Guru/Ortu) -->
+            <div id="optional-timer-pill" class="hidden bg-[#FFF3C4] border border-[#E6C35A] text-[#6B4E0D] font-black text-xs sm:text-sm px-3 py-1 rounded-full">
+              ⏱️ <span id="timer-sec">60</span> dtk
+            </div>
+            <div id="step-dots" class="flex items-center gap-1.5" aria-label="Progres langkah"></div>
+          </div>
+        </div>
+
+        <!-- Panel Utama Soal / Eksplorasi -->
+        <div class="soft-panel rounded-[32px] p-4 sm:p-6">
+          <!-- Bar Narator & Instruksi Suara -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+            <button id="btn-replay-prompt" class="tap-target btn-warm-butter rounded-2xl px-4 py-2 font-black text-sm sm:text-base flex items-center gap-1.5">
+              🔊 Dengar Lagi
+            </button>
+            <div id="prompt-bubble" class="flex-1 min-w-[210px] max-w-2xl bg-[#FFF9EB] border-2 border-[#ECD59B] rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-lg text-[#4E3D1C] text-center sm:text-left">
+              Instruksi akan muncul di sini...
+            </div>
+          </div>
+
+          <!-- Area Interaktif Dinamis -->
+          <div id="play-stage" class="min-h-[300px] flex flex-col items-center justify-center gap-4"></div>
+
+          <!-- Area Umpan Balik Lembut / Metakognisi -->
+          <div id="feedback-area" class="mt-4 text-center hidden"></div>
+        </div>
+      </section>
+
+      <!-- 3. LAYAR REKAP SKOR SUARA & APRESIASI AKHIR (voice_score_summary) -->
+      <section id="screen-voice_score_summary" class="screen">
+        <div class="soft-panel rounded-[36px] p-6 sm:p-8 text-center max-w-2xl mx-auto border-4 border-[#EED286]">
+          <div class="inline-flex items-center gap-2 bg-[#FFF3C4] text-[#6B4E0D] font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
+            ✨ Apresiasi Skor Suara Diriku
+          </div>
+
+          <!-- Visual Gelombang Suara & Badge Audio -->
+          <div class="flex justify-center items-center gap-4 my-2">
+            <div class="flex items-end gap-1.5 h-12" aria-hidden="true">
+              <span class="sound-bar h-6" style="animation-delay:0s"></span>
+              <span class="sound-bar h-11" style="animation-delay:0.15s"></span>
+              <span class="sound-bar h-8" style="animation-delay:0.3s"></span>
+            </div>
+            <div id="summary-badge-icon" class="w-32 h-32 rounded-full bg-gradient-to-br from-[#FFF3C4] to-[#F3CF7A] border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+              <img src="assets/images/badge-symphony.jpg" alt="Lencana Skor Suara" class="art-img art-badge-img" />
+            </div>
+            <div class="flex items-end gap-1.5 h-12" aria-hidden="true">
+              <span class="sound-bar h-8" style="animation-delay:0.2s"></span>
+              <span class="sound-bar h-11" style="animation-delay:0.05s"></span>
+              <span class="sound-bar h-6" style="animation-delay:0.35s"></span>
+            </div>
+          </div>
+
+          <h2 id="summary-badge-title" class="text-3xl sm:text-4xl font-black text-[#3B7A57] mt-2">Simfoni Hebat</h2>
+          <p id="summary-badge-sub" class="text-slate-600 font-extrabold text-sm sm:text-base mt-1 mb-4">
+            Tuntas dan konsisten menyelesaikan seluruh petualangan!
+          </p>
+
+          <!-- 3 Tingkat Badge Audio Visual -->
+          <div id="badge-tiers" class="grid grid-cols-3 gap-2.5 max-w-lg mx-auto mb-5"></div>
+
+          <!-- Cerita Rekap Audio -->
+          <div class="bg-[#F8FBF9] border-2 border-[#CFE5D8] rounded-3xl p-4 sm:p-5 text-left mb-5">
+            <div class="text-xs font-black uppercase tracking-wide text-[#3B7A57] mb-1">🎙️ Cerita Skormu Hari Ini:</div>
+            <p id="summary-story-text" class="font-bold text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+            <div id="summary-highlights" class="flex flex-wrap gap-2 mt-3"></div>
+          </div>
+
+          <!-- Tombol Putar Ulang Cerita Skorku + Navigasi -->
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="btn-replay-story" class="tap-target btn-warm-butter font-black text-base sm:text-lg px-6 py-3 rounded-2xl flex items-center gap-2">
+              🔊 Putar Ulang Cerita Skorku
+            </button>
+            <button id="btn-play-again" class="tap-target btn-warm-sage font-black text-base px-5 py-3 rounded-2xl">
+              🔄 Main Lagi
+            </button>
+            <button id="btn-back-age" class="tap-target btn-warm-sky font-black text-base px-5 py-3 rounded-2xl">
+              🏠 Ganti Jalur Usia
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODAL MENU GURU & ORANG TUA (Timer Opsional + Catatan Observasi)    -->
+    <!-- =================================================================== -->
+    <div id="parent-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="soft-panel rounded-[28px] p-5 sm:p-6 max-w-md w-full text-left anim-pop">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xl font-black text-slate-800">⚙️ Pengaturan Guru & Orang Tua</h3>
+          <button id="close-parent-modal" class="tap-target w-16 h-16 rounded-2xl bg-slate-100 font-black text-lg text-slate-600 flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-[#F4F9FC] border border-[#CBE0EE] rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-black text-sm text-slate-800">Timer Opsional (Jalur 6 Tahun)</div>
+              <div class="text-xs font-bold text-slate-500">Jalur 4 tahun selalu tanpa timer. Untuk 6 tahun dapat dinyalakan bila ingin melatih fokus berbatas waktu.</div>
+            </div>
+            <button id="toggle-timer6" class="tap-target px-4 py-2 rounded-xl font-black text-sm bg-slate-200 text-slate-700">Mati</button>
+          </div>
+
+          <div class="bg-[#F6FBF8] border border-[#CBE4D5] rounded-2xl p-3.5">
+            <div class="font-black text-sm text-[#2F6F4B] mb-1">📋 Panduan Observasi Singkat</div>
+            <ul class="text-xs font-bold text-slate-600 space-y-1.5 list-disc pl-4">
+              <li><strong>Usia 4 Th:</strong> Amati kemampuan meniru ekspresi, menamai mata/hidung/mulut/rambut, serta menghubungkan indra dengan pengalaman nyata.</li>
+              <li><strong>Usia 6 Th:</strong> Amati ketepatan mencocokkan petunjuk suara, kemandirian menyusun suku kata & rutinitas pagi, serta alasan metakognisi emosi.</li>
+              <li><strong>Audio:</strong> BGM dapat dimatikan terpisah agar Skor Suara (Harmonic Tap / Melody Streak) dan narasi tetap jelas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/illustrations.js"></script>
+  <script>
+    // =========================================================================
+    // 1. MESIN AUDIO BERLAPIS (VO, BGM AUTO-DUCKING, HARMONIC TAP, MELODY STREAK)
+    // =========================================================================
+    class MagicMirrorAudio {
+      constructor() {
+        this.ctx = null;
+        this.voEnabled = true;
+        this.bgmEnabled = false;
+        this.bgmMasterGain = null;
+        this.bgmTimer = null;
+        this.bgmIdx = 0;
+        this.isSpeaking = false;
+        this.harmonicStep = 0;
+        this.voice = null;
+        this.initVoices();
+      }
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            this.ctx = new AC();
+            this.bgmMasterGain = this.ctx.createGain();
+            this.bgmMasterGain.gain.setValueAtTime(0.11, this.ctx.currentTime);
+            this.bgmMasterGain.connect(this.ctx.destination);
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      initVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const pick = () => {
+          const vs = window.speechSynthesis.getVoices() || [];
+          this.voice =
+            vs.find(v => v.lang && v.lang.toLowerCase().startsWith('id') && /google|gadis|damayanti/i.test(v.name)) ||
+            vs.find(v => v.lang && v.lang.toLowerCase().startsWith('id')) ||
+            vs.find(v => v.lang && v.lang.toLowerCase().startsWith('ms')) || null;
+        };
+        pick();
+        window.speechSynthesis.onvoiceschanged = pick;
+      }
+
+      // Auto-ducking: turunkan volume BGM otomatis saat VO bicara
+      duckBGM(active) {
+        if (!this.ctx || !this.bgmMasterGain) return;
+        const now = this.ctx.currentTime;
+        const target = active ? 0.025 : 0.11;
+        this.bgmMasterGain.gain.cancelScheduledValues(now);
+        this.bgmMasterGain.gain.setTargetAtTime(target, now, 0.12);
+      }
+
+      speak(text, ageMode = 4, onDone = null) {
+        if (!this.voEnabled || !text || !('speechSynthesis' in window)) {
+          if (onDone) onDone();
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'id-ID';
+          if (this.voice) u.voice = this.voice;
+          // Tempo lambat hangat untuk usia 4, artikulasi jelas sedang untuk usia 6
+          u.rate = ageMode === 4 ? 0.85 : 0.96;
+          u.pitch = ageMode === 4 ? 1.12 : 1.06;
+          u.onstart = () => { this.isSpeaking = true; this.duckBGM(true); };
+          u.onend = () => {
+            this.isSpeaking = false;
+            this.duckBGM(false);
+            if (onDone) onDone();
+          };
+          u.onerror = () => {
+            this.isSpeaking = false;
+            this.duckBGM(false);
+            if (onDone) onDone();
+          };
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          this.duckBGM(false);
+          if (onDone) onDone();
+        }
+      }
+
+      stopSpeak() {
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        this.isSpeaking = false;
+        this.duckBGM(false);
+      }
+
+      // Pembangkit instrumen hangat (Marimba, Xylophone, Glockenspiel, Soft Boing)
+      playInstrument(freq, dur, instrument = 'marimba', delay = 0, vol = 0.2) {
+        if (!this.voEnabled) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        if (instrument === 'marimba') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        } else if (instrument === 'xylophone') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * 2, now); // 1 oktaf lebih cerah
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol * 0.75, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.85);
+        } else if (instrument === 'glockenspiel') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * 4, now); // kilau lonceng lembut
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol * 0.35, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur * 1.25);
+        } else if (instrument === 'softboing') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(165, now + 0.22);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        }
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.08);
+      }
+
+      // SKOR MIKRO USIA 4: Harmonic Tap (tangga nada pentatonik naik perlahan)
+      playHarmonicTap() {
+        const penta = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+        const f = penta[this.harmonicStep % penta.length];
+        this.harmonicStep++;
+        this.playInstrument(f, 0.35, 'marimba', 0, 0.22);
+        this.playInstrument(f * 1.5, 0.28, 'marimba', 0.07, 0.09);
+      }
+
+      // SKOR MIKRO USIA 6: Melody Streak (lapisan instrumen bertambah saat beruntun!)
+      playMelodyStreak(streak) {
+        const baseNotes = [329.63, 392.00, 440.00, 523.25];
+        const f = baseNotes[(Math.max(1, streak) - 1) % baseNotes.length];
+        // Layer 1: Marimba
+        this.playInstrument(f, 0.32, 'marimba', 0, 0.22);
+        // Layer 2 (Streak >= 2): + Xylophone
+        if (streak >= 2) {
+          this.playInstrument(f, 0.25, 'xylophone', 0.06, 0.16);
+        }
+        // Layer 3 (Streak >= 3): + Glockenspiel berkilau
+        if (streak >= 3) {
+          this.playInstrument(f, 0.38, 'glockenspiel', 0.12, 0.16);
+        }
+      }
+
+      // SKOR KOREKTIF: Soft Boing rendah & pelan (tidak menegangkan)
+      playSoftBoing() {
+        this.playInstrument(220, 0.25, 'softboing', 0, 0.11);
+      }
+
+      // Efek benda indra (musik, wangi, kue, bola, bel, sabun, jeruk, pelangi)
+      playSensorySFX(kind) {
+        if (kind === 'music') {
+          [392, 440, 523.25, 659.25].forEach((f, i) => this.playInstrument(f, 0.22, 'marimba', i * 0.11, 0.18));
+        } else if (kind === 'bell') {
+          [659.25, 783.99, 659.25, 783.99].forEach((f, i) => this.playInstrument(f, 0.28, 'glockenspiel', i * 0.12, 0.2));
+        } else if (kind === 'flower' || kind === 'soap') {
+          [523.25, 659.25, 783.99].forEach((f, i) => this.playInstrument(f, 0.35, 'glockenspiel', i * 0.09, 0.15));
+        } else if (kind === 'cake' || kind === 'orange') {
+          this.playInstrument(349.23, 0.15, 'marimba', 0, 0.2);
+          this.playInstrument(440, 0.18, 'marimba', 0.12, 0.2);
+          this.playInstrument(523.25, 0.2, 'xylophone', 0.22, 0.14);
+        } else if (kind === 'rainbow') {
+          [261.63, 293.66, 329.63, 392.00, 440.00, 523.25].forEach((f, i) => this.playInstrument(f, 0.24, 'marimba', i * 0.08, 0.16));
+        } else if (kind === 'ball') {
+          this.playInstrument(293.66, 0.12, 'marimba', 0, 0.2);
+          this.playInstrument(440, 0.14, 'marimba', 0.14, 0.18);
+          this.playInstrument(392, 0.15, 'marimba', 0.28, 0.16);
+        }
+      }
+
+      // Konser mini sesuai tingkat Badge Audio di layar akhir
+      playBadgeConcert(tier) {
+        // tier 1: Suara Hangat, tier 2: Melodi Ceria, tier 3: Simfoni Hebat
+        const melody = [329.63, 392.00, 440.00, 523.25, 659.25];
+        melody.forEach((f, i) => {
+          const d = i * 0.15;
+          this.playInstrument(f, 0.4, 'marimba', d, 0.2);
+          if (tier >= 2) this.playInstrument(f, 0.3, 'xylophone', d + 0.04, 0.14);
+          if (tier >= 3) this.playInstrument(f, 0.45, 'glockenspiel', d + 0.08, 0.14);
+        });
+      }
+
+      // BGM lembut terpisah (menggunakan bgmMasterGain agar bisa auto-ducking & mute terpisah)
+      toggleBGM() {
+        this.bgmEnabled = !this.bgmEnabled;
+        if (this.bgmEnabled) {
+          this.ensureCtx();
+          const lullaby = [261.63, 329.63, 392.00, 329.63, 293.66, 392.00, 329.63, 0,
+                           329.63, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66, 0];
+          if (!this.bgmTimer) {
+            this.bgmTimer = setInterval(() => {
+              if (!this.bgmEnabled || !this.ctx || !this.bgmMasterGain) return;
+              const freq = lullaby[this.bgmIdx++ % lullaby.length];
+              if (freq <= 0) return;
+              const now = this.ctx.currentTime;
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.5, now + 0.06);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+              osc.connect(g);
+              g.connect(this.bgmMasterGain);
+              osc.start(now);
+              osc.stop(now + 0.52);
+            }, 540);
+          }
+          this.duckBGM(this.isSpeaking);
+        } else if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+        return this.bgmEnabled;
+      }
+
+      toggleVO() {
+        this.voEnabled = !this.voEnabled;
+        if (!this.voEnabled) this.stopSpeak();
+        else this.playHarmonicTap();
+        return this.voEnabled;
+      }
+    }
+
+    const audio = new MagicMirrorAudio();
+
+    // =========================================================================
+    // 2. ILUSTRASI SVG WAJAH EKSPRESIF & AVATAR RAMAH ANAK (GRADIENT STORYBOOK)
+    // =========================================================================
+    function getMirrorFaceSVG(expr = 'happy', avatarStyle = 'anak1') {
+      const uid = `${expr}_${avatarStyle}_${Math.floor(Math.random() * 9999)}`;
+      const hairColors = { anak1: '#5A3E30', anak2: '#3B2B23', anak3: '#684839' };
+      const hair = hairColors[avatarStyle] || '#5A3E30';
+
+      let eyes = `
+        <ellipse cx="62" cy="82" rx="9" ry="10.5" fill="#2F3640"/>
+        <circle cx="65" cy="78" r="3.4" fill="#FFF"/>
+        <circle cx="59.5" cy="86" r="1.5" fill="#FFF" opacity="0.75"/>
+        <ellipse cx="118" cy="82" rx="9" ry="10.5" fill="#2F3640"/>
+        <circle cx="121" cy="78" r="3.4" fill="#FFF"/>
+        <circle cx="115.5" cy="86" r="1.5" fill="#FFF" opacity="0.75"/>
+        <path d="M51 66 Q62 60 73 65 M107 65 Q118 60 129 66" fill="none" stroke="${hair}" stroke-width="3.6" stroke-linecap="round"/>
+      `;
+      let mouth = `
+        <path d="M68 112 Q90 136 112 112 Z" fill="#E66C62" stroke="#B64941" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M76 114 Q90 120 104 114" fill="none" stroke="#FFF" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M80 126 Q90 131 100 126" fill="none" stroke="#F8A39B" stroke-width="3.5" stroke-linecap="round"/>
+      `;
+      let extra = `<path d="M150 42 L152.5 34 L155 42 L163 44.5 L155 47 L152.5 55 L150 47 L142 44.5 Z" fill="#F6C644"/>`;
+
+      if (expr === 'surprised') {
+        eyes = `
+          <circle cx="62" cy="80" r="12.5" fill="#FFF" stroke="#2F3640" stroke-width="3.5"/>
+          <circle cx="62" cy="80" r="6" fill="#2F3640"/>
+          <circle cx="65" cy="77" r="2.5" fill="#FFF"/>
+          <circle cx="118" cy="80" r="12.5" fill="#FFF" stroke="#2F3640" stroke-width="3.5"/>
+          <circle cx="118" cy="80" r="6" fill="#2F3640"/>
+          <circle cx="121" cy="77" r="2.5" fill="#FFF"/>
+          <path d="M49 58 Q62 48 75 58 M105 58 Q118 48 131 58" fill="none" stroke="${hair}" stroke-width="4" stroke-linecap="round"/>
+        `;
+        mouth = `
+          <ellipse cx="90" cy="118" rx="12" ry="15" fill="#E66C62" stroke="#9B3F35" stroke-width="3.2"/>
+          <ellipse cx="90" cy="124" rx="6" ry="4" fill="#F8A39B"/>
+        `;
+        extra = `<g stroke="#F0A16A" stroke-width="4.2" stroke-linecap="round"><line x1="150" y1="34" x2="145" y2="48"/><line x1="160" y1="45" x2="152" y2="52"/></g>`;
+      } else if (expr === 'sleepy') {
+        eyes = `
+          <path d="M50 82 Q62 93 74 82" fill="none" stroke="#2F3640" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M106 82 Q118 93 130 82" fill="none" stroke="#2F3640" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M54 88 L52 93 M62 90 L62 95 M70 88 L72 93" stroke="#2F3640" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M110 88 L108 93 M118 90 L118 95 M126 88 L128 93" stroke="#2F3640" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+        mouth = `<ellipse cx="90" cy="118" rx="11" ry="9" fill="#EC8A80" stroke="#B64941" stroke-width="2.8"/>`;
+        extra = `<text x="132" y="42" font-size="18" font-weight="bold" fill="#5D88D0">Zzz</text>`;
+      } else if (expr === 'proud') {
+        eyes = `
+          <path d="M50 84 Q62 70 74 84" fill="none" stroke="#2F3640" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M106 84 Q118 70 130 84" fill="none" stroke="#2F3640" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M50 64 Q62 56 74 63 M106 63 Q118 56 130 64" fill="none" stroke="${hair}" stroke-width="3.8" stroke-linecap="round"/>
+        `;
+        mouth = `
+          <path d="M64 110 Q90 142 116 110 Z" fill="#E66C62" stroke="#B64941" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M73 113 Q90 120 107 113" fill="none" stroke="#FFF" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M78 128 Q90 135 102 128" fill="none" stroke="#F8A39B" stroke-width="4" stroke-linecap="round"/>
+        `;
+        extra = `<path d="M150 38 L153 28 L156 38 L166 41 L156 44 L153 54 L150 44 L140 41 Z" fill="#F6C644"/><path d="M28 46 L30 39 L32 46 L39 48 L32 50 L30 57 L28 50 L21 48 Z" fill="#6BBF8E"/>`;
+      } else if (expr === 'calm') {
+        eyes = `
+          <path d="M50 84 Q62 94 74 84" fill="none" stroke="#2F3640" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M106 84 Q118 94 130 84" fill="none" stroke="#2F3640" stroke-width="4.4" stroke-linecap="round"/>
+        `;
+        mouth = `<path d="M74 116 Q90 126 106 116" fill="none" stroke="#C85A4B" stroke-width="4.4" stroke-linecap="round"/>`;
+        extra = `<path d="M140 44 Q152 38 158 48 M142 56 Q154 52 160 60" fill="none" stroke="#6EB2DD" stroke-width="3.5" stroke-linecap="round"/>`;
+      }
+
+      const hijabOrHair = avatarStyle === 'hijab'
+        ? `<path d="M24 90 Q24 16 90 16 Q156 16 156 90 L160 165 Q90 180 20 165 Z" fill="url(#hj_${uid})"/>
+           <circle cx="90" cy="88" r="52" fill="url(#sk_${uid})"/>
+           <circle cx="136" cy="56" r="8" fill="#F8A1B8" stroke="#FFF" stroke-width="2"/>
+           <circle cx="136" cy="56" r="3" fill="#F6C644"/>`
+        : avatarStyle === 'girl'
+        ? `<path d="M44 176 C50 144, 130 144, 136 176 Z" fill="#5EB0E5"/>
+           <path d="M24 96 C22 28, 158 28, 156 96 L154 148 Q138 156 126 140 L54 140 Q42 156 26 148 Z" fill="${hair}"/>
+           <circle cx="34" cy="90" r="12" fill="#FAD2AE" stroke="#E0B088" stroke-width="2"/>
+           <circle cx="146" cy="90" r="12" fill="#FAD2AE" stroke="#E0B088" stroke-width="2"/>
+           <circle cx="90" cy="88" r="54" fill="url(#sk_${uid})"/>
+           <path d="M36 78 Q58 34 96 36 Q130 34 144 78 Q122 52 92 56 Q60 52 36 78 Z" fill="${hair}"/>
+           <rect x="44" y="54" width="18" height="8" rx="4" transform="rotate(-18 53 58)" fill="#F8CE52" stroke="#C89520" stroke-width="2"/>`
+        : `<path d="M44 176 C50 144, 130 144, 136 176 Z" fill="#6BBF8E"/>
+           <circle cx="90" cy="74" r="58" fill="${hair}"/>
+           <circle cx="34" cy="88" r="13" fill="#FAD2AE" stroke="#E0B088" stroke-width="2"/>
+           <circle cx="146" cy="88" r="13" fill="#FAD2AE" stroke="#E0B088" stroke-width="2"/>
+           <circle cx="90" cy="88" r="54" fill="url(#sk_${uid})"/>
+           <path d="M36 76 Q54 32 90 36 Q126 32 144 76 Q122 52 90 56 Q58 52 36 76 Z" fill="${hair}"/>
+           <path d="M62 46 Q90 36 118 46" fill="none" stroke="#8A6452" stroke-width="4" stroke-linecap="round" opacity="0.55"/>`;
+
+      const glasses = avatarStyle === 'kacamata'
+        ? `<circle cx="62" cy="82" r="17" fill="rgba(255,255,255,0.22)" stroke="#4E93C2" stroke-width="4"/>
+           <circle cx="118" cy="82" r="17" fill="rgba(255,255,255,0.22)" stroke="#4E93C2" stroke-width="4"/>
+           <line x1="79" y1="82" x2="101" y2="82" stroke="#4E93C2" stroke-width="4"/>` : '';
+
+      const boyCap = avatarStyle === 'topi'
+        ? `<path d="M32 62 C36 22, 144 22, 148 62 Z" fill="#5EB0E5" stroke="#3679A8" stroke-width="3"/>
+           <path d="M26 62 Q90 50 156 62 Q132 72 90 68 Q48 72 26 62 Z" fill="#F6C644" stroke="#C89520" stroke-width="2.5"/>
+           <circle cx="90" cy="44" r="7" fill="#FFF3C4"/>` : '';
+
+      return `<svg viewBox="0 0 180 176" class="w-full h-full">
+        <defs>
+          <radialGradient id="sk_${uid}" cx="45%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#FFEAD4"/>
+            <stop offset="75%" stop-color="#FAD5B2"/>
+            <stop offset="100%" stop-color="#EDBA90"/>
+          </radialGradient>
+          <linearGradient id="hj_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B7A5EC"/>
+            <stop offset="100%" stop-color="#8B76D1"/>
+          </linearGradient>
+        </defs>
+        ${hijabOrHair}
+        ${boyCap}
+        <ellipse cx="48" cy="100" rx="11" ry="6.5" fill="#F2968C" opacity="0.6"/>
+        <ellipse cx="132" cy="100" rx="11" ry="6.5" fill="#F2968C" opacity="0.6"/>
+        ${eyes}
+        ${glasses}
+        <path d="M86 96 Q90 101 94 96" fill="none" stroke="#C58B65" stroke-width="3.5" stroke-linecap="round"/>
+        ${mouth}
+        ${extra}
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 3. STATE UTAMA GAME (State Machine)
+    // =========================================================================
+    const state = {
+      age: 4,                    // 4 atau 6
+      phase: 'home_age_select',  // home_age_select | warmup_4 | warmup_6 | stage_1 | stage_2 | stage_3 | voice_score_summary
+      notesCollected: 0,         // Total nada / poin suara terkumpul
+      streak: 0,                 // Streak jawaban tepat (khusus Usia 6 Melody Streak)
+      bestStreak: 0,
+      mistakes: 0,
+      highlights: [],            // Daftar capaian positif untuk Rekap Cerita Suara
+      currentPromptVoice: '',
+      timer6Enabled: false,      // Timer opsional untuk Usia 6 (default mati, bisa diatur Guru/Ortu)
+      timerInterval: null,
+      timerLeft: 60,
+      locked: false,
+      pendingTimers: [],
+      profile4: { avatar: 'khalid', name: 'KHALID', hobby: '⚽ Main Bola' },
+      profile6: { avatar: 'kaysa', name: 'KAYSA', hobby: '🎨 Menggambar' }
+    };
+
+    function scheduleAction(fn, ms) {
+      const id = setTimeout(() => {
+        state.pendingTimers = state.pendingTimers.filter(t => t !== id);
+        fn();
+      }, ms);
+      state.pendingTimers.push(id);
+      return id;
+    }
+
+    function clearPendingActions() {
+      state.pendingTimers.forEach(id => clearTimeout(id));
+      state.pendingTimers = [];
+      state.locked = false;
+    }
+
+    function spawnFloatingNote(symbol = '🎵') {
+      const el = document.createElement('div');
+      el.className = 'float-note';
+      el.textContent = symbol;
+      el.style.left = `${35 + Math.random() * 30}vw`;
+      el.style.top = `${36 + Math.random() * 14}vh`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 980);
+    }
+
+    function updateAudioHUD() {
+      const hud = document.getElementById('audio-score-hud');
+      const lbl = document.getElementById('hud-score-label');
+      const layer = document.getElementById('hud-layer-badge');
+      if (state.phase === 'home_age_select') {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+      if (state.age === 4) {
+        lbl.textContent = `${state.notesCollected} Nada Hangat`;
+        layer.classList.add('hidden');
+      } else {
+        lbl.textContent = `${state.notesCollected} Nada Ceria`;
+        layer.classList.remove('hidden');
+        if (state.streak >= 3) layer.textContent = '✨ Marimba + Xylo + Glock';
+        else if (state.streak === 2) layer.textContent = '🎶 Marimba + Xylophone';
+        else layer.textContent = '🎵 Marimba';
+      }
+    }
+
+    function awardMicroAudio(addCount = 1, speakStreakCount = false) {
+      state.notesCollected += addCount;
+      if (state.age === 4) {
+        audio.playHarmonicTap();
+        spawnFloatingNote('🎵');
+      } else {
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        audio.playMelodyStreak(state.streak);
+        spawnFloatingNote(state.streak >= 3 ? '✨🎶' : '🎶');
+        if (speakStreakCount && state.streak <= 3) {
+          const words = ['', 'Satu!', 'Dua!', 'Tiga!'];
+          // Nada hitung singkat tanpa menimpa narasi panjang
+          setTimeout(() => {
+            if (!audio.isSpeaking) audio.speak(words[state.streak], 6);
+          }, 180);
+        }
+      }
+      updateAudioHUD();
+    }
+
+    function onSoftMistake(el, hintSentence) {
+      state.mistakes++;
+      if (state.age === 6) state.streak = 0;
+      updateAudioHUD();
+      audio.playSoftBoing();
+      if (el) {
+        el.classList.remove('anim-wobble');
+        void el.offsetWidth;
+        el.classList.add('anim-wobble');
+      }
+      showFeedback(hintSentence, 'hint');
+      audio.speak(hintSentence, state.age);
+    }
+
+    function showFeedback(text, kind = 'good') {
+      const box = document.getElementById('feedback-area');
+      box.classList.remove('hidden');
+      const cls = kind === 'good'
+        ? 'bg-[#E8F5ED] border-2 border-[#8ECBA7] text-[#266341]'
+        : 'bg-[#FFF5DF] border-2 border-[#E9C97B] text-[#6B4E12]';
+      box.innerHTML = `<div class="inline-block px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base anim-pop ${cls}">${text}</div>`;
+    }
+
+    function clearFeedback() {
+      const box = document.getElementById('feedback-area');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    }
+
+    function stopTimer6() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+      document.getElementById('optional-timer-pill').classList.add('hidden');
+    }
+
+    function startOptionalTimer6(seconds = 60) {
+      stopTimer6();
+      if (state.age !== 6 || !state.timer6Enabled) return;
+      state.timerLeft = seconds;
+      const pill = document.getElementById('optional-timer-pill');
+      const secEl = document.getElementById('timer-sec');
+      pill.classList.remove('hidden');
+      secEl.textContent = state.timerLeft;
+      state.timerInterval = setInterval(() => {
+        state.timerLeft--;
+        if (state.timerLeft <= 0) {
+          state.timerLeft = 0;
+          secEl.textContent = '0';
+          stopTimer6();
+          // Tetap ramah — tidak menghukum gagal!
+          showFeedback('⏰ Waktu latihan habis, tapi kamu tetap boleh lanjut sampai selesai ya!', 'hint');
+        } else {
+          secEl.textContent = state.timerLeft;
+        }
+      }, 1000);
+    }
+
+    function renderStepDots(total, currentIdx) {
+      const wrap = document.getElementById('step-dots');
+      wrap.innerHTML = Array.from({ length: total }, (_, i) => {
+        const active = i === currentIdx;
+        const done = i < currentIdx;
+        return `<span class="w-3.5 h-3.5 rounded-full transition-all ${
+          done ? 'bg-[#4FA373]' : (active ? 'bg-[#E8B749] scale-125' : 'bg-[#DDD5C7]')
+        }"></span>`;
+      }).join('');
+    }
+
+    function setScreen(screenId) {
+      clearPendingActions();
+      audio.stopSpeak();
+      stopTimer6();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${screenId}`).classList.add('active');
+
+      const isHome = screenId === 'home_age_select';
+      document.getElementById('nav-home').classList.toggle('hidden', isHome);
+      const chip = document.getElementById('age-chip');
+      chip.classList.toggle('hidden', isHome);
+      if (!isHome) {
+        chip.textContent = state.age === 4 ? '🧸 Jalur 4 Tahun' : '🎒 Jalur 6 Tahun (Siap SD)';
+      }
+      updateAudioHUD();
+    }
+
+    function goBackStage() {
+      clearPendingActions();
+      audio.playHarmonicTap();
+      if (state.phase === 'warmup_4' || state.phase === 'warmup_6_expr') {
+        state.phase = 'home_age_select';
+        setScreen('home_age_select');
+      } else if (state.phase === 'identity_4') {
+        runWarmup4();
+      } else if (state.phase === 'warmup_6') {
+        runWarmup6Expr();
+      } else if (state.phase === 'stage_1') {
+        if (state.age === 4) runIdentity4();
+        else runWarmup6();
+      } else if (state.phase === 'stage_letters_4') {
+        runStage4_1();
+      } else if (state.phase === 'stage_count_4') {
+        runStage4_Letters();
+      } else if (state.phase === 'stage_2') {
+        if (state.age === 4) runStage4_Count();
+        else runStage6_1();
+      } else if (state.phase === 'stage_3') {
+        if (state.age === 4) runStage4_2();
+        else runStage6_2();
+      } else {
+        state.phase = 'home_age_select';
+        setScreen('home_age_select');
+      }
+    }
+
+    function restartCurrentStage() {
+      clearPendingActions();
+      audio.playHarmonicTap();
+      if (state.phase === 'warmup_4') runWarmup4();
+      else if (state.phase === 'identity_4') runIdentity4();
+      else if (state.phase === 'stage_letters_4') runStage4_Letters();
+      else if (state.phase === 'stage_count_4') runStage4_Count();
+      else if (state.phase === 'warmup_6_expr') runWarmup6Expr();
+      else if (state.phase === 'warmup_6') runWarmup6();
+      else if (state.phase === 'stage_1') {
+        if (state.age === 4) runStage4_1();
+        else runStage6_1();
+      } else if (state.phase === 'stage_2') {
+        if (state.age === 4) runStage4_2();
+        else runStage6_2();
+      } else if (state.phase === 'stage_3') {
+        if (state.age === 4) runStage4_3();
+        else runStage6_3();
+      }
+    }
+
+    function setStageHeader(badgeText, titleText, promptText, voiceText) {
+      document.getElementById('stage-badge').textContent = badgeText;
+      document.getElementById('stage-title').textContent = titleText;
+      document.getElementById('prompt-bubble').textContent = promptText;
+      state.currentPromptVoice = voiceText || promptText;
+      clearFeedback();
+    }
+
+    function startTrack(age) {
+      audio.ensureCtx();
+      audio.harmonicStep = 0;
+      state.age = age;
+      state.notesCollected = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.mistakes = 0;
+      state.highlights = [];
+      state.locked = false;
+
+      if (age === 4) runWarmup4();
+      else runWarmup6Expr();
+    }
+
+    // =========================================================================
+    // 4. PRE-GAME WARM-UP: JALUR 4 TAHUN ("Intip & Tiru Wajah")
+    // =========================================================================
+    function runWarmup4() {
+      state.phase = 'warmup_4';
+      setScreen('play');
+      const expressions = [
+        { key: 'happy', label: 'Senyum Manis 😊', prompt: 'Halo! Sebelum main, yuk intip cermin dulu. Ketuk cermin dan tirukan senyum manisnya!',
+          guide: 'Coba tirukan wajah senang... senyum lebar! Kalau sudah, ketuk tombol di bawah ya!' },
+        { key: 'surprised', label: 'Kaget Lucu 😮', prompt: 'Sekarang ketuk cerminnya lagi! Wah, wajah apa yang muncul?',
+          guide: 'Wah, wajah kaget! Buka mulut huruf O dan mata lebar ya! Hebat!' },
+        { key: 'sleepy', label: 'Mengantuk 😴', prompt: 'Ketuk cermin sekali lagi! Ekspresi apa ya kali ini?',
+          guide: 'Hoaam... wajah mengantuk! Coba pejamkan mata pelan dan menguap lucu!' },
+        { key: 'proud', label: 'Bangga Ceria 😄', prompt: 'Terakhir! Ketuk cermin untuk melihat wajah paling semangat!',
+          guide: 'Hore! Tunjukkan wajah bangga dan tertawa paling ceria di depan cermin!' }
+      ];
+      let idx = 0;
+      let peeked = false;
+
+      function renderExpr() {
+        peeked = false;
+        const item = expressions[idx];
+        renderStepDots(expressions.length, idx);
+        setStageHeader('Pemanasan • Tanpa Skor', 'Intip & Tiru Wajah', item.prompt, item.prompt);
+        audio.speak(item.prompt, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-4">
+            <button id="w4-mirror" class="magic-mirror-frame w-60 h-64 tap-target">
+              <div class="magic-mirror-glass w-full h-full flex flex-col items-center justify-center p-2">
+                <div id="w4-face" class="w-44 h-44 rounded-full overflow-hidden flex items-center justify-center">
+                  <img src="assets/images/hero-mirror.jpg" alt="Ketuk Cermin Ajaib" class="art-img art-hero-mirror" />
+                </div>
+                <span id="w4-label" class="font-black text-base text-[#4A7696] mt-1 bg-white/85 px-3 py-0.5 rounded-full">👆 Ketuk Cermin!</span>
+              </div>
+            </button>
+
+            <button id="w4-done-btn" class="hidden tap-target btn-warm-sage rounded-3xl px-7 py-3.5 font-black text-lg flex items-center gap-2">
+              ✨ Aku Sudah Meniru!
+            </button>
+          </div>
+        `;
+
+        document.getElementById('w4-mirror').addEventListener('click', () => {
+          const faceBox = document.getElementById('w4-face');
+          const lbl = document.getElementById('w4-label');
+          faceBox.innerHTML = getMirrorFaceSVG(item.key, 'anak1');
+          faceBox.classList.remove('anim-nod'); void faceBox.offsetWidth; faceBox.classList.add('anim-nod');
+          lbl.textContent = item.label;
+          if (!peeked) {
+            peeked = true;
+            audio.playHarmonicTap();
+            spawnFloatingNote('✨');
+            document.getElementById('w4-done-btn').classList.remove('hidden');
+            document.getElementById('prompt-bubble').textContent = item.guide;
+            state.currentPromptVoice = item.guide;
+            audio.speak(item.guide, 4);
+          } else {
+            audio.playHarmonicTap();
+          }
+        });
+
+        document.getElementById('w4-done-btn').addEventListener('click', () => {
+          if (state.locked) return;
+          state.locked = true;
+          awardMicroAudio(1);
+          showFeedback(`🎵 Hebat! Kamu sudah menirukan wajah ${item.label}!`, 'good');
+          audio.speak(`Wah pintar! Senang sekali melihat ekspresimu!`, 4);
+          scheduleAction(() => {
+            state.locked = false;
+            if (idx + 1 < expressions.length) {
+              idx++;
+              renderExpr();
+            } else {
+              state.highlights.push('😊 Menirukan ekspresi di cermin');
+              runIdentity4();
+            }
+          }, 1500);
+        });
+      }
+      renderExpr();
+    }
+
+    // --- KARTU IDENTITAS CILIK (4 TH): ANAK LAKI-LAKI BERNAMA KHALID ---
+    function runIdentity4() {
+      state.phase = 'identity_4';
+      setScreen('play');
+
+      const boyNames = ['KHALID', 'ARSA', 'ZAYN', 'RAKA'];
+      const boyStyles = [
+        { id: 'khalid', lbl: '👦 Khalid' },
+        { id: 'topi', lbl: '🧢 Topi' },
+        { id: 'kacamata', lbl: '👓 Kacamata' }
+      ];
+      const hobbies4 = ['⚽ Main Bola', '🎨 Menggambar', '🎵 Main Musik'];
+
+      function getBoyAvatarHTML(styleId) {
+        if (styleId === 'khalid') {
+          return `<img src="assets/images/age4-avatar.jpg?v=2" alt="Foto Anak Laki-laki 4 Tahun" class="art-img art-hero-mirror" />`;
+        }
+        return getMirrorFaceSVG('happy', styleId);
+      }
+
+      function renderId4(speakIntro = false) {
+        renderStepDots(4, 0);
+        const intro = `Halo! Ini Kartu Identitas Diriku. Namaku ${state.profile4.name}, umurku 4 tahun! Kamu boleh pilih nama, gaya, atau kesukaanmu lalu ketuk lanjut!`;
+        setStageHeader('Identitas Diriku', 'Kartu Namaku (4 Tahun)', intro, intro);
+        if (speakIntro) audio.speak(intro, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <!-- Pratinjau Kartu Identitas Cilik -->
+            <div class="bg-[#FFF7EC] border-3 border-[#F3CFA7] rounded-3xl p-4 text-center shadow-sm">
+              <div class="text-xs font-black text-[#A55D28] uppercase tracking-wide mb-2">🪪 Kartu Identitas Diriku</div>
+              <div class="w-32 h-32 mx-auto rounded-full bg-white border-4 border-[#F5D6B2] overflow-hidden shadow-sm">
+                ${getBoyAvatarHTML(state.profile4.avatar)}
+              </div>
+              <div class="mt-2.5 font-black text-2xl text-[#5C3D24]">
+                ${state.profile4.name}
+              </div>
+              <div class="inline-block bg-[#F0A16A] text-white font-black text-xs px-3 py-1 rounded-full mt-1">
+                👦 Anak Laki-laki • 4 Tahun
+              </div>
+              <div class="font-extrabold text-sm text-[#7A5A3E] mt-2">
+                Kesukaan: <strong>${state.profile4.hobby}</strong>
+              </div>
+            </div>
+
+            <!-- Pilihan Sederhana Sekali Ketuk (Ramah Usia 4 Tahun) -->
+            <div class="space-y-3 text-left">
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">1. Pilih Namamu:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${boyNames.map(nm => `
+                    <button class="id4-name tap-target rounded-2xl border-2 font-black text-base px-3 py-2 ${
+                      state.profile4.name === nm ? 'bg-[#FFF3C4] border-[#E0A82E] text-[#5C410A]' : 'bg-white border-slate-200 text-slate-700'
+                    }" data-name="${nm}">${nm}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">2. Pilih Gaya Gambar Laki-laki:</div>
+                <div class="flex gap-2">
+                  ${boyStyles.map(st => `
+                    <button class="id4-av tap-target flex-1 rounded-2xl border-2 font-extrabold text-xs px-2 py-2 ${
+                      state.profile4.avatar === st.id ? 'bg-[#FFF1E1] border-[#F0A16A] text-[#6E3E1C]' : 'bg-white border-slate-200 text-slate-600'
+                    }" data-av="${st.id}">${st.lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">3. Pilih Kesukaanmu:</div>
+                <div class="flex flex-wrap gap-2">
+                  ${hobbies4.map(hb => `
+                    <button class="id4-hb tap-target px-3 py-2 rounded-2xl border-2 font-extrabold text-xs ${
+                      state.profile4.hobby === hb ? 'bg-[#E8F5ED] border-[#4FA373] text-[#256340]' : 'bg-white border-slate-200 text-slate-600'
+                    }" data-hb="${hb}">${hb}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button id="btn-id4-next" class="w-full tap-target btn-warm-sage rounded-2xl font-black text-base py-3 mt-1">
+                ✨ Kartu Siap! Lanjut Susun Wajahku ➡️
+              </button>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.id4-name').forEach(b => b.addEventListener('click', () => {
+          state.profile4.name = b.dataset.name;
+          awardMicroAudio(1);
+          renderId4(false);
+          audio.speak(`Halo! Namaku ${state.profile4.name}!`, 4);
+        }));
+
+        stage.querySelectorAll('.id4-av').forEach(b => b.addEventListener('click', () => {
+          state.profile4.avatar = b.dataset.av;
+          audio.playHarmonicTap();
+          renderId4(false);
+        }));
+
+        stage.querySelectorAll('.id4-hb').forEach(b => b.addEventListener('click', () => {
+          state.profile4.hobby = b.dataset.hb;
+          audio.playHarmonicTap();
+          renderId4(false);
+        }));
+
+        document.getElementById('btn-id4-next').addEventListener('click', () => {
+          audio.playHarmonicTap();
+          state.highlights.push(`🪪 Mengenal identitas diri (${state.profile4.name}, 4 Tahun)`);
+          runStage4_1();
+        });
+      }
+
+      renderId4(true);
+    }
+
+    // =========================================================================
+    // 5. GAME INTI USIA 4 TAHUN: "EKSPLORASI DIRIKU" (3 MINI-STAGE)
+    // =========================================================================
+
+    // --- STAGE 1 (4 TH): SUSUN WAJAHKU (Drag Magnetis + Tap Ramah Anak) ---
+    function runStage4_1() {
+      state.phase = 'stage_1';
+      setScreen('play');
+      const parts = [
+        { id: 'rambut', label: 'Rambut', icon: '💇', voice: 'Itu rambut, untuk melindungi kepala kita!',
+          pos: 'top: 6px; left: 42px; width: 156px; height: 72px;',
+          svg: SVG.facePart('rambut', 150) },
+        { id: 'mata', label: 'Mata', icon: '👀', voice: 'Hore! Itu mata, untuk melihat warna dan teman!',
+          pos: 'top: 86px; left: 52px; width: 136px; height: 52px;',
+          svg: SVG.facePart('mata', 132) },
+        { id: 'hidung', label: 'Hidung', icon: '👃', voice: 'Bagus! Itu hidung, untuk mencium bau wangi!',
+          pos: 'top: 136px; left: 92px; width: 56px; height: 40px;',
+          svg: SVG.facePart('hidung', 80) },
+        { id: 'mulut', label: 'Mulut', icon: '👄', voice: 'Yeeey! Itu mulut, untuk tersenyum dan berbicara!',
+          pos: 'top: 176px; left: 70px; width: 100px; height: 48px;',
+          svg: SVG.facePart('mulut', 102) }
+      ];
+      const placed = new Set();
+
+      renderStepDots(5, 0);
+      const intro = 'Stage 1: Susun Wajahku! Seret atau ketuk rambut, mata, hidung, dan mulut ke dalam cermin ya!';
+      setStageHeader('Stage 1 dari 5', 'Susun Wajahku', intro, intro);
+      audio.speak(intro, 4);
+
+      const stage = document.getElementById('play-stage');
+      stage.innerHTML = `
+        <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-5 items-center justify-items-center">
+          <!-- Siluet Wajah di Cermin Ajaib -->
+          <div class="magic-mirror-frame p-3">
+            <div class="magic-mirror-glass p-2 flex items-center justify-center">
+              <div id="face-drop-zone" class="face-drop-zone">
+                <!-- Kepala & Telinga Siluet Lembut Bergradasi -->
+                <svg viewBox="0 0 240 265" class="w-full h-full absolute inset-0 pointer-events-none">
+                  <defs>
+                    <radialGradient id="faceBaseGrad" cx="45%" cy="38%" r="60%">
+                      <stop offset="0%" stop-color="#FFEAD4"/>
+                      <stop offset="78%" stop-color="#FAD6B4"/>
+                      <stop offset="100%" stop-color="#EBB991"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M62 264 C70 232, 170 232, 178 264 Z" fill="#6BBF8E"/>
+                  <circle cx="42" cy="138" r="18" fill="#FAD2AE" stroke="#E2B28B" stroke-width="3"/>
+                  <circle cx="198" cy="138" r="18" fill="#FAD2AE" stroke="#E2B28B" stroke-width="3"/>
+                  <ellipse cx="120" cy="142" rx="76" ry="86" fill="url(#faceBaseGrad)" stroke="#E2B28B" stroke-width="3"/>
+                  <ellipse cx="74" cy="166" rx="14" ry="8.5" fill="#F2968C" opacity="0.48"/>
+                  <ellipse cx="166" cy="166" rx="14" ry="8.5" fill="#F2968C" opacity="0.48"/>
+                </svg>
+                ${parts.map(p => `
+                  <div class="face-ghost absolute flex items-center justify-center text-xs font-extrabold text-slate-400"
+                       data-target="${p.id}" style="${p.pos}">
+                    <span>${p.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Baki Bagian Wajah (Drag Magnetis atau Tap!) -->
+          <div class="w-full">
+            <div class="text-xs font-extrabold text-slate-500 mb-2">✨ Seret ke wajah ATAU cukup ketuk bagian wajahnya:</div>
+            <div id="parts-tray" class="grid grid-cols-2 gap-3">
+              ${parts.map(p => `
+                <button class="part-piece tap-target bg-white border-3 border-[#E5DAC5] rounded-3xl p-3 flex flex-col items-center gap-1 shadow-sm"
+                        data-part="${p.id}">
+                  <div class="w-20 h-12 flex items-center justify-center">${p.svg}</div>
+                  <span class="font-black text-base text-slate-700">${p.icon} ${p.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      function snapPart(partId) {
+        if (placed.has(partId)) return;
+        const p = parts.find(x => x.id === partId);
+        placed.add(partId);
+
+        const ghost = stage.querySelector(`.face-ghost[data-target="${partId}"]`);
+        ghost.classList.remove('near');
+        ghost.classList.add('filled', 'anim-pop');
+        ghost.innerHTML = p.svg;
+
+        const btn = stage.querySelector(`.part-piece[data-part="${partId}"]`);
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add('opacity-35', 'scale-95');
+        }
+
+        awardMicroAudio(1);
+        showFeedback(`✨ ${p.voice}`, 'good');
+        audio.speak(p.voice, 4);
+
+        if (placed.size === parts.length) {
+          state.highlights.push('🪞 Menyusun wajah dengan lengkap');
+          scheduleAction(() => {
+            showFeedback('🎉 Wajahmu di cermin sudah lengkap dan tersenyum manis! Yuk main tebak huruf awal!', 'good');
+            audio.speak('Hore! Wajahmu di cermin sudah lengkap dan tersenyum manis! Sekarang yuk main tebak huruf awal!', 4);
+            scheduleAction(() => runStage4_Letters(), 2300);
+          }, 1100);
+        }
+      }
+
+      // Mendukung Drag Magnetis + Tap Langsung (sangat ramah anak 4 tahun!)
+      stage.querySelectorAll('.part-piece').forEach(btn => {
+        const partId = btn.dataset.part;
+        const p = parts.find(x => x.id === partId);
+        let startX = 0, startY = 0, moved = false, proxy = null;
+
+        btn.addEventListener('pointerdown', e => {
+          if (placed.has(partId)) return;
+          btn.setPointerCapture(e.pointerId);
+          startX = e.clientX;
+          startY = e.clientY;
+          moved = false;
+        });
+
+        btn.addEventListener('pointermove', e => {
+          if (placed.has(partId) || !btn.hasPointerCapture(e.pointerId)) return;
+          if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+            moved = true;
+            proxy = document.createElement('div');
+            proxy.className = 'drag-proxy w-24 h-16';
+            proxy.innerHTML = p.svg;
+            document.body.appendChild(proxy);
+          }
+          if (moved && proxy) {
+            proxy.style.left = `${e.clientX}px`;
+            proxy.style.top = `${e.clientY}px`;
+            const ghost = stage.querySelector(`.face-ghost[data-target="${partId}"]`);
+            const r = ghost.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+            ghost.classList.toggle('near', dist < 85);
+          }
+        });
+
+        const endDrag = e => {
+          if (placed.has(partId)) return;
+          const ghost = stage.querySelector(`.face-ghost[data-target="${partId}"]`);
+          ghost.classList.remove('near');
+          if (proxy) { proxy.remove(); proxy = null; }
+
+          if (!moved) {
+            // Ketuk sederhana → langsung snap magnetis!
+            snapPart(partId);
+          } else {
+            const r = ghost.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            // Radius magnetis besar (95px) agar mudah bagi anak usia 4 tahun
+            if (Math.hypot(e.clientX - cx, e.clientY - cy) < 95) {
+              snapPart(partId);
+            } else {
+              audio.playSoftBoing();
+              showFeedback(`Coba arahkan ${p.label} ke kotak garis putus-putus, atau ketuk saja ya!`, 'hint');
+            }
+          }
+        };
+        btn.addEventListener('pointerup', endDrag);
+        btn.addEventListener('pointercancel', endDrag);
+      });
+    }
+
+    // --- STAGE 2 (4 TH): PILIHAN GANDA TEBAK HURUF AWAL DIRIKU ---
+    function runStage4_Letters() {
+      state.phase = 'stage_letters_4';
+      setScreen('play');
+      const questions = [
+        {
+          word: 'MATA', rest: 'ATA', target: 'M',
+          art: SVG.bodyIcon('mata', false),
+          options: ['M', 'B', 'S'],
+          prompt: 'Ini MATA! Mata diawali dengan huruf M. Yuk cari, mana huruf M?',
+          hint: 'Coba lihat lagi bentuknya ya! Huruf M punya dua gunung di atas!',
+          win: 'Hebat! Itu huruf M! M untuk MATA!'
+        },
+        {
+          word: 'HIDUNG', rest: 'IDUNG', target: 'H',
+          art: SVG.bodyIcon('hidung', false),
+          options: ['K', 'H', 'L'],
+          prompt: 'Ini HIDUNG! Hidung diawali dengan huruf H. Coba ketuk, mana huruf H?',
+          hint: 'Huruf H berdiri tegak seperti tangga dengan garis di tengah! Coba cari ya!',
+          win: 'Pintar! Itu huruf H! H untuk HIDUNG!'
+        },
+        {
+          word: 'TELINGA', rest: 'ELINGA', target: 'T',
+          art: SVG.bodyIcon('telinga', false),
+          options: ['T', 'P', 'O'],
+          prompt: 'Ini TELINGA! Telinga diawali dengan huruf T. Yuk tunjuk, mana huruf T?',
+          hint: 'Huruf T punya topi lurus di bagian atas! Coba cari ya!',
+          win: 'Keren! Itu huruf T! T untuk TELINGA!'
+        },
+        {
+          word: 'KAKI', rest: 'AKI', target: 'K',
+          art: SVG.bodyIcon('kaki', false),
+          options: ['A', 'R', 'K'],
+          prompt: 'Ini KAKI! Kaki diawali dengan huruf K, sama seperti nama Khalid! Ayo cari, mana huruf K?',
+          hint: 'Coba cari huruf K yang punya dua kaki miring ke kanan, seperti awal nama Khalid!',
+          win: 'Yeeey! Itu huruf K! K untuk KAKI dan juga untuk KHALID!'
+        },
+        {
+          word: 'RAMBUT', rest: 'AMBUT', target: 'R',
+          art: SVG.facePart('rambut', 104),
+          options: ['D', 'R', 'N'],
+          prompt: 'Ini RAMBUT! Rambut diawali dengan huruf R. Satu lagi, mana huruf R?',
+          hint: 'Coba cari huruf R yang punya kepala bulat di atas dan satu kaki miring ya!',
+          win: 'Luar biasa! Itu huruf R! R untuk RAMBUT!'
+        }
+      ];
+
+      let idx = 0;
+
+      function renderLetterQ() {
+        const q = questions[idx];
+        state.locked = false;
+        renderStepDots(questions.length, idx);
+        setStageHeader(`Stage 2 dari 5 • Soal ${idx + 1}/${questions.length}`, 'Tebak Huruf Awal', q.prompt, q.prompt);
+        audio.speak(q.prompt, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full max-w-xl">
+            <!-- Kartu Gambar & Kata dengan Huruf Awal Kosong -->
+            <div class="bg-[#FFF8EA] border-4 border-[#F2D394] rounded-[30px] px-8 py-5 flex flex-col items-center gap-2.5 shadow-md min-w-[230px]">
+              <div class="w-24 h-24 flex items-center justify-center">${q.art}</div>
+              <div id="letter-word-box" class="flex items-center gap-1 font-black text-3xl sm:text-4xl tracking-wider text-[#5C3D24]">
+                <span id="missing-letter" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl border-3 border-dashed border-[#E08D4F] bg-white text-[#E08D4F]">?</span>
+                <span>${q.rest}</span>
+              </div>
+              <span class="text-xs font-extrabold text-[#9A7A3A]">✨ Cari huruf awal dari <strong>${q.word}</strong>!</span>
+            </div>
+
+            <!-- 3 Pilihan Ganda Huruf Besar Ramah Anak 4 Tahun -->
+            <div class="grid grid-cols-3 gap-4 w-full max-w-md">
+              ${q.options.map((ltr, i) => `
+                <button class="ltr-opt tap-target ${['btn-warm-peach', 'btn-warm-sky', 'btn-warm-sage'][i % 3]} rounded-[26px] py-5 text-4xl sm:text-5xl font-black flex items-center justify-center shadow-md" data-ltr="${ltr}">
+                  ${ltr}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.ltr-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.ltr === q.target) {
+              state.locked = true;
+              btn.classList.add('anim-nod');
+              const box = document.getElementById('missing-letter');
+              if (box) {
+                box.className = 'inline-flex items-center justify-center w-12 h-12 rounded-2xl border-3 border-[#4FA373] bg-[#E8F5ED] text-[#256340] anim-pop';
+                box.textContent = q.target;
+              }
+              awardMicroAudio(1);
+              showFeedback(`🌟 ${q.win}`, 'good');
+              audio.speak(q.win, 4);
+              scheduleAction(() => {
+                if (idx + 1 < questions.length) {
+                  idx++;
+                  renderLetterQ();
+                } else {
+                  state.highlights.push('🔤 Mengenal huruf awal bagian tubuh (M, H, T, K, R)');
+                  runStage4_Count();
+                }
+              }, 1900);
+            } else {
+              onSoftMistake(btn, q.hint);
+            }
+          });
+        });
+      }
+      renderLetterQ();
+    }
+
+    // --- STAGE 3 (4 TH): AYO BERHITUNG DIRIKU (1–5 KONKRET + PILIHAN GANDA ANGKA) ---
+    function runStage4_Count() {
+      state.phase = 'stage_count_4';
+      setScreen('play');
+      const countQs = [
+        {
+          count: 2, label: 'Mata', options: [1, 2, 3],
+          bg: '#EEF7FC', border: '#B8D9EE',
+          renderItem: () => SVG.bodyIcon('mata', false),
+          prompt: 'Yuk berhitung bersama! Ada berapa gambar MATA di sini? Ketuk satu per satu, lalu pilih angkanya!',
+          hint: 'Yuk ketuk gambar matanya satu per satu: satu... dua!',
+          win: 'Pintar! Ada 2 mata untuk melihat!'
+        },
+        {
+          count: 3, label: 'Jeruk Manis', options: [2, 3, 4],
+          bg: '#FFF4E6', border: '#F0CA9E',
+          renderItem: () => `<div class="w-16 h-16 flex items-center justify-center scale-75">${SVG.senseObject('orange')}</div>`,
+          prompt: 'Wah ada buah jeruk segar! Coba hitung ada berapa buah JERUK di sini?',
+          hint: 'Ayo ketuk buah jeruknya pelan-pelan: satu, dua, tiga!',
+          win: 'Hebat sekali! Ada 3 buah jeruk manis!'
+        },
+        {
+          count: 4, label: 'Bintang Ceria', options: [3, 4, 5],
+          bg: '#FFF8E8', border: '#EDD39E',
+          renderItem: (i) => SVG.countItem('bintang', i),
+          prompt: 'Lihat bintang-bintang lucu ini! Ada berapa BINTANG semuanya?',
+          hint: 'Coba ketuk tiap bintang sambil dihitung: satu, dua, tiga, empat!',
+          win: 'Keren! Ada 4 bintang ceria untukmu!'
+        },
+        {
+          count: 5, label: 'Kancing Warna-Warni', options: [3, 4, 5],
+          bg: '#EFF8F2', border: '#B5DFC4',
+          renderItem: (i) => SVG.countItem('kancing', i),
+          prompt: 'Satu lagi ya! Coba hitung ada berapa KANCING baju warna-warni di sini?',
+          hint: 'Yuk hitung pelan-pelan sampai lima: satu, dua, tiga, empat, lima!',
+          win: 'Luar biasa! Ada 5 kancing warna-warni! Kamu jago berhitung!'
+        }
+      ];
+
+      let idx = 0;
+
+      function renderCount4() {
+        const q = countQs[idx];
+        state.locked = false;
+        let tapped = 0;
+        renderStepDots(countQs.length, idx);
+        setStageHeader(`Stage 3 dari 5 • Soal ${idx + 1}/${countQs.length}`, 'Ayo Berhitung (1–5)', q.prompt, q.prompt);
+        audio.speak(q.prompt, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-xl flex flex-col items-center gap-5">
+            <div class="w-full rounded-3xl p-5 border-3 flex flex-col items-center gap-3" style="background:${q.bg}; border-color:${q.border};">
+              <div class="flex flex-wrap justify-center gap-3.5">
+                ${Array.from({ length: q.count }, (_, i) => `
+                  <button class="cnt4-obj tap-target relative bg-white rounded-2xl p-3 border-2 border-white shadow-sm flex items-center justify-center">
+                    ${q.renderItem(i)}
+                  </button>
+                `).join('')}
+              </div>
+              <span class="text-xs font-extrabold text-slate-600">👆 Ketuk gambarnya satu per satu untuk berhitung!</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 w-full max-w-md">
+              ${q.options.map((num, i) => `
+                <button class="cnt4-opt tap-target ${['btn-warm-peach', 'btn-warm-sky', 'btn-warm-sage'][i % 3]} rounded-[26px] py-5 text-4xl sm:text-5xl font-black flex items-center justify-center shadow-md" data-num="${num}">
+                  ${num}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.cnt4-obj').forEach(obj => {
+          obj.addEventListener('click', () => {
+            if (state.locked || obj.dataset.hit) return;
+            obj.dataset.hit = '1';
+            tapped++;
+            obj.classList.add('border-[#4FA373]', 'bg-[#E8F5ED]', 'anim-nod');
+            const badge = document.createElement('span');
+            badge.className = 'absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-[#4FA373] text-white font-black text-base flex items-center justify-center shadow anim-pop';
+            badge.textContent = tapped;
+            obj.appendChild(badge);
+            audio.playHarmonicTap();
+            audio.speak(String(tapped), 4);
+          });
+        });
+
+        stage.querySelectorAll('.cnt4-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (Number(btn.dataset.num) === q.count) {
+              state.locked = true;
+              btn.classList.add('anim-nod');
+              awardMicroAudio(1);
+              showFeedback(`🌟 ${q.win}`, 'good');
+              audio.speak(q.win, 4);
+              scheduleAction(() => {
+                if (idx + 1 < countQs.length) {
+                  idx++;
+                  renderCount4();
+                } else {
+                  state.highlights.push('🔢 Berhitung benda 1 sampai 5 dengan ceria');
+                  runStage4_2();
+                }
+              }, 1900);
+            } else {
+              onSoftMistake(btn, q.hint);
+            }
+          });
+        });
+      }
+      renderCount4();
+    }
+
+    // --- STAGE 4 (4 TH): SUARA PANCA INDRA ---
+    function runStage4_2() {
+      state.phase = 'stage_2';
+      setScreen('play');
+      const items = [
+        { icon: '🔔', name: 'Bel Sepeda', sfxKind: 'bell', answer: 'telinga',
+          prompt: 'Kring kring! Ketuk bel sepedanya dulu, lalu pilih indra mana yang dipakai untuk mendengar bunyinya?',
+          hint: 'Coba lihat lagi, bagian tubuh mana yang dipakai buat mendengar bunyi bel?',
+          win: 'Betul! Telinga dipakai untuk mendengar bunyi bel sepeda!' },
+        { icon: '🧼', name: 'Sabun Wangi', sfxKind: 'soap', answer: 'hidung',
+          prompt: 'Ketuk sabun wangi ini! Bagian tubuh mana yang dipakai mencium bau harumnya?',
+          hint: 'Coba lihat lagi, bagian tubuh mana yang dipakai untuk mencium wangi sabun?',
+          win: 'Pintar! Hidung kita dipakai mencium aroma sabun yang harum!' },
+        { icon: '🍊', name: 'Jeruk Manis', sfxKind: 'orange', answer: 'mulut',
+          prompt: 'Wah, buah jeruk segar! Bagian tubuh mana yang dipakai merasakan rasa manisnya?',
+          hint: 'Ayo coba lagi, bagian tubuh mana yang dipakai untuk mengecap rasa buah jeruk?',
+          win: 'Hebat! Mulut dan lidah kita merasakan buah jeruk yang manis dan segar!' },
+        { icon: '🌈', name: 'Pelangi Indah', sfxKind: 'rainbow', answer: 'mata',
+          prompt: 'Ketuk gambar pelangi! Bagian tubuh mana yang dipakai melihat warna-warni pelangi?',
+          hint: 'Coba lihat lagi, bagian tubuh mana yang dipakai untuk melihat warna pelangi?',
+          win: 'Keren! Mata kita dipakai melihat warna-warni pelangi yang indah!' }
+      ];
+      const senses = [
+        { id: 'mata', icon: '👀', label: 'Mata' },
+        { id: 'telinga', icon: '👂', label: 'Telinga' },
+        { id: 'hidung', icon: '👃', label: 'Hidung' },
+        { id: 'mulut', icon: '👄', label: 'Mulut' }
+      ];
+      let idx = 0;
+
+      function renderItem() {
+        const it = items[idx];
+        state.locked = false;
+        renderStepDots(items.length, idx);
+        setStageHeader('Stage 4 dari 5', 'Suara Panca Indra', it.prompt, it.prompt);
+        audio.speak(it.prompt, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full">
+            <button id="sense-object" class="tap-target bg-[#FFF8E8] border-4 border-[#F0D395] rounded-[30px] px-8 py-4 flex flex-col items-center gap-1.5 shadow-md">
+              <div class="w-28 h-28 flex items-center justify-center">${SVG.senseObject(it.sfxKind)}</div>
+              <span class="font-black text-xl text-[#5E471C]">${it.name}</span>
+              <span class="text-xs font-extrabold text-[#9A7A3A]">🔊 Ketuk untuk dengar!</span>
+            </button>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl">
+              ${senses.map(s => `
+                <button class="sense-btn tap-target bg-white border-3 border-[#DCE6EC] rounded-3xl p-3.5 flex flex-col items-center gap-1.5 shadow-sm" data-id="${s.id}">
+                  <div class="w-20 h-20 flex items-center justify-center">${SVG.bodyIcon(s.id, false)}</div>
+                  <span class="font-black text-base text-slate-700">${s.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('sense-object').addEventListener('click', function () {
+          this.classList.remove('anim-nod'); void this.offsetWidth; this.classList.add('anim-nod');
+          audio.playSensorySFX(it.sfxKind);
+        });
+
+        stage.querySelectorAll('.sense-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.id === it.answer) {
+              state.locked = true;
+              btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+              awardMicroAudio(1);
+              showFeedback(`🌟 ${it.win}`, 'good');
+              audio.speak(it.win, 4);
+              scheduleAction(() => {
+                if (idx + 1 < items.length) { idx++; renderItem(); }
+                else { state.highlights.push('👂 Mengenali fungsi panca indra'); runStage4_3(); }
+              }, 1900);
+            } else {
+              onSoftMistake(btn, it.hint);
+            }
+          });
+        });
+      }
+      renderItem();
+    }
+
+    // --- STAGE 3 (4 TH): AKU BISA MERAWAT DIRI (Urutan 2 Langkah Sederhana) ---
+    function runStage4_3() {
+      state.phase = 'stage_3';
+      setScreen('play');
+      const habits = [
+        {
+          situationArt: SVG.sceneSvg('keringat'), situationTitle: 'Badan Berkeringat Habis Lari',
+          prompt: 'Wah, badan berkeringat sehabis berlari dan bermain! Apa yang harus kita lakukan?',
+          choices: [
+            { id: 'bath', artKey: 'mandi', label: 'Mandi Pakai Sabun', ok: true },
+            { id: 'sleep', artKey: 'tidur_salah', label: 'Langsung Tidur', ok: false }
+          ],
+          hint: 'Kalau badan berkeringat, yuk mandi pakai sabun supaya segar dan wangi ya!',
+          win: 'Pintar sekali! Setelah berkeringat kita mandi pakai sabun supaya badan segar!'
+        },
+        {
+          situationArt: SVG.sceneSvg('habis_makan'), situationTitle: 'Selesai Makan Siang',
+          prompt: 'Alhamdulillah, makan siangnya sudah habis! Setelah makan, apa yang kita lakukan?',
+          choices: [
+            { id: 'play', artKey: 'Main Bola', label: 'Langsung Lari-lari', ok: false },
+            { id: 'drink', artKey: 'minum_lap', label: 'Minum Air & Lap Mulut', ok: true }
+          ],
+          hint: 'Coba lihat lagi, habis makan kita minum air putih dan mengelap mulut supaya bersih!',
+          win: 'Hebat! Sehabis makan kita minum air putih dan lap mulut dengan rapi!'
+        },
+        {
+          situationArt: SVG.sceneSvg('rambut_kusut'), situationTitle: 'Rambut Kusut Bangun Tidur',
+          prompt: 'Pagi hari rambut kita masih kusut bangun tidur. Supaya rapi, apa yang harus dilakukan?',
+          choices: [
+            { id: 'comb', artKey: 'sisir_rambut', label: 'Menyisir Rambut Rapi', ok: true },
+            { id: 'candy', artKey: 'kue_salah', label: 'Makan Permen', ok: false }
+          ],
+          hint: 'Rambut yang kusut dirapikan dengan menyisir rambut ya!',
+          win: 'Keren sekali! Menyisir rambut membuat kita tampak rapi dan ceria!'
+        }
+      ];
+      let idx = 0;
+
+      function renderHabit() {
+        const h = habits[idx];
+        state.locked = false;
+        renderStepDots(habits.length, idx);
+        setStageHeader('Stage 5 dari 5', 'Aku Bisa Merawat Diri', h.prompt, h.prompt);
+        audio.speak(h.prompt, 4);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full max-w-xl">
+            <!-- Kartu 2 Langkah: Kondisi -> Hasil -->
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <div class="bg-[#FFF4E6] border-3 border-[#F0C89B] rounded-3xl px-5 py-4 text-center flex flex-col items-center gap-2">
+                <div class="w-24 h-24 flex items-center justify-center">${h.situationArt}</div>
+                <div class="font-black text-sm sm:text-base text-[#6E4720]">1. ${h.situationTitle}</div>
+              </div>
+              <span class="text-3xl font-black text-[#4FA373]">➡️</span>
+              <div id="habit-slot" class="bg-[#F4F8FA] border-3 border-dashed border-[#9AC2DA] rounded-3xl px-6 py-4 text-center min-w-[170px] flex flex-col items-center justify-center gap-2">
+                <div class="text-4xl">❓</div>
+                <div class="font-black text-sm text-[#4A7696]">2. Pilih Langkah!</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              ${h.choices.map(c => `
+                <button class="habit-btn tap-target bg-white border-3 border-[#DCE6EC] rounded-3xl p-4 flex flex-col items-center gap-2.5 shadow-sm"
+                        data-ok="${c.ok}" data-art="${c.artKey}" data-label="${c.label}">
+                  <div class="w-24 h-24 flex items-center justify-center">${SVG.selfCareArt(c.artKey)}</div>
+                  <span class="font-black text-lg text-slate-700">${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.habit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.ok === 'true') {
+              state.locked = true;
+              const slot = document.getElementById('habit-slot');
+              slot.className = 'bg-[#E8F5ED] border-3 border-[#4FA373] rounded-3xl px-6 py-4 text-center min-w-[170px] flex flex-col items-center justify-center gap-2 anim-pop';
+              slot.innerHTML = `<div class="w-24 h-24 flex items-center justify-center">${SVG.selfCareArt(btn.dataset.art)}</div><div class="font-black text-sm text-[#266341]">2. ${btn.dataset.label}</div>`;
+              awardMicroAudio(1);
+              showFeedback(`✨ ${h.win}`, 'good');
+              audio.speak(h.win, 4);
+              scheduleAction(() => {
+                if (idx + 1 < habits.length) { idx++; renderHabit(); }
+                else { state.highlights.push('🧼 Merawat diri tetap bersih & sehat'); showVoiceSummary(); }
+              }, 2100);
+            } else {
+              onSoftMistake(btn, h.hint);
+            }
+          });
+        });
+      }
+      renderHabit();
+    }
+
+    // =========================================================================
+    // 6. PRE-GAME WARM-UP A: JALUR 6 TAHUN ("Cermin Ekspresi Siap SD")
+    // =========================================================================
+    function runWarmup6Expr() {
+      state.phase = 'warmup_6_expr';
+      setScreen('play');
+      const expressions6 = [
+        { key: 'proud', label: 'Semangat Siap SD 😄',
+          prompt: 'Halo Kaysa! Sebelum memulai misi terbaru, yuk intip cermin dulu! Ketuk cermin lalu tirukan ekspresi semangat menyapa guru!',
+          guide: 'Wah, senyum penuh semangat! Coba tirukan wajah ceria dan bangga siap ke sekolah, lalu ketuk tombol di bawah!' },
+        { key: 'surprised', label: 'Detektif Penasaran 😮',
+          prompt: 'Sekarang ketuk cermin lagi! Tirukan ekspresi detektif saat menemukan petunjuk baru!',
+          guide: 'Waaah, mata lebar dan mulut bentuk O tanda penasaran! Coba tirukan wajah detektif yang kaget seru!' },
+        { key: 'calm', label: 'Tenang Tarik Napas 😌',
+          prompt: 'Satu ekspresi lagi sebelum misi! Ketuk cermin untuk melihat wajah tenang dan fokus!',
+          guide: 'Pejamkan mata sebentar, tarik napas pelan, lalu tersenyum lembut! Hati tenang siap berpikir fokus!' }
+      ];
+      let idx = 0;
+      let peeked = false;
+
+      function renderExpr6() {
+        peeked = false;
+        const item = expressions6[idx];
+        renderStepDots(expressions6.length, idx);
+        setStageHeader('Pemanasan 1 • Ekspresi Cermin', 'Tiru Ekspresi Siap SD', item.prompt, item.prompt);
+        audio.speak(item.prompt, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-4">
+            <button id="w6e-mirror" class="magic-mirror-frame w-60 h-64 tap-target">
+              <div class="magic-mirror-glass w-full h-full flex flex-col items-center justify-center p-2">
+                <div id="w6e-face" class="w-44 h-44 rounded-full overflow-hidden flex items-center justify-center">
+                  <img src="assets/images/age6-avatar.jpg?v=2" alt="Cermin Ekspresi Kaysa" class="art-img art-hero-mirror" />
+                </div>
+                <span id="w6e-label" class="font-black text-base text-[#4A7696] mt-1 bg-white/85 px-3 py-0.5 rounded-full">👆 Ketuk Cermin!</span>
+              </div>
+            </button>
+
+            <button id="w6e-done-btn" class="hidden tap-target btn-warm-sky rounded-3xl px-7 py-3.5 font-black text-lg flex items-center gap-2">
+              ✨ Aku Sudah Meniru!
+            </button>
+          </div>
+        `;
+
+        document.getElementById('w6e-mirror').addEventListener('click', () => {
+          const faceBox = document.getElementById('w6e-face');
+          const lbl = document.getElementById('w6e-label');
+          faceBox.innerHTML = getMirrorFaceSVG(item.key, 'girl');
+          faceBox.classList.remove('anim-nod'); void faceBox.offsetWidth; faceBox.classList.add('anim-nod');
+          lbl.textContent = item.label;
+          if (!peeked) {
+            peeked = true;
+            audio.playHarmonicTap();
+            spawnFloatingNote('✨');
+            document.getElementById('w6e-done-btn').classList.remove('hidden');
+            document.getElementById('prompt-bubble').textContent = item.guide;
+            state.currentPromptVoice = item.guide;
+            audio.speak(item.guide, 6);
+          } else {
+            audio.playHarmonicTap();
+          }
+        });
+
+        document.getElementById('w6e-done-btn').addEventListener('click', () => {
+          if (state.locked) return;
+          state.locked = true;
+          awardMicroAudio(1);
+          showFeedback(`🎶 Hebat! Ekspresi ${item.label} sudah kamu tirukan dengan keren!`, 'good');
+          audio.speak('Bagus sekali! Ekspresimu sangat jelas dan percaya diri!', 6);
+          scheduleAction(() => {
+            state.locked = false;
+            if (idx + 1 < expressions6.length) {
+              idx++;
+              renderExpr6();
+            } else {
+              state.highlights.push('😊 Menirukan ekspresi emosi & fokus di cermin');
+              runWarmup6();
+            }
+          }, 1450);
+        });
+      }
+      renderExpr6();
+    }
+
+    // =========================================================================
+    // 6B. PRE-GAME WARM-UP B: JALUR 6 TAHUN ("Detektif Cermin" — Pilihan Ganda A/B/C/D)
+    // =========================================================================
+    function runWarmup6() {
+      state.phase = 'warmup_6';
+      setScreen('play');
+      const letters = ['A', 'B', 'C', 'D'];
+      const qs = [
+        {
+          clue: 'Teka-teki 1: Aku bisa merasakan dinginnya es krim dan manisnya madu, sekaligus membantumu mengucapkan terima kasih. Aku adalah...',
+          voice: 'Sekarang siap jadi detektif cermin? Teka-teki pertama: Aku bisa merasakan dinginnya es krim dan manisnya madu, sekaligus membantumu mengucapkan terima kasih. Aku adalah?',
+          answer: 'mulut',
+          options: [
+            { id: 'telinga', label: 'Telinga' },
+            { id: 'mulut', label: 'Mulut & Lidah' },
+            { id: 'hidung', label: 'Hidung' },
+            { id: 'tangan', label: 'Tangan' }
+          ],
+          hint: 'Untuk mengecap rasa manis dan berbicara sopan, kita memakai mulut dan lidah!'
+        },
+        {
+          clue: 'Teka-teki 2: Aku membantu Kaysa menjaga keseimbangan saat berjalan di garis lurus, berlari estafet, dan melompat tali. Aku adalah...',
+          voice: 'Teka-teki kedua! Aku membantu Kaysa menjaga keseimbangan saat berjalan di garis lurus, berlari estafet, dan melompat tali. Aku adalah?',
+          answer: 'kaki',
+          options: [
+            { id: 'mata', label: 'Mata' },
+            { id: 'hidung', label: 'Hidung' },
+            { id: 'kaki', label: 'Kaki' },
+            { id: 'telinga', label: 'Telinga' }
+          ],
+          hint: 'Untuk berjalan, berlari, dan melompat tali, kita memakai kaki yang kuat!'
+        },
+        {
+          clue: 'Teka-teki 3: Aku punya sepuluh jari lentur untuk mengikat tali sepatu, menulis nama KAYSA, dan merapikan buku ke dalam tas. Aku adalah...',
+          voice: 'Teka-teki terakhir pemanasan! Aku punya sepuluh jari lentur untuk mengikat tali sepatu, menulis nama Kaysa, dan merapikan buku. Aku adalah?',
+          answer: 'tangan',
+          options: [
+            { id: 'tangan', label: 'Tangan' },
+            { id: 'mulut', label: 'Mulut' },
+            { id: 'mata', label: 'Mata' },
+            { id: 'kaki', label: 'Kaki' }
+          ],
+          hint: 'Sepuluh jari lentur untuk menulis dan merapikan buku ada di tangan kita!'
+        }
+      ];
+      let idx = 0;
+
+      function renderQ() {
+        const q = qs[idx];
+        state.locked = false;
+        renderStepDots(qs.length, idx);
+        setStageHeader('Pemanasan 2 • Pilihan Ganda', 'Detektif Cermin Cepat', q.clue, q.voice);
+        audio.speak(q.voice, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="flex flex-col items-center gap-5 w-full max-w-2xl">
+            <div class="magic-mirror-frame w-44 h-44 flex items-center justify-center">
+              <div class="magic-mirror-glass w-full h-full flex flex-col items-center justify-center p-1.5">
+                <div class="w-32 h-32 rounded-full overflow-hidden">
+                  <img src="assets/images/age6-avatar.jpg?v=2" alt="Detektif Cermin" class="art-img art-hero-mirror" />
+                </div>
+                <span class="text-xs font-black text-[#4A7696] bg-white/85 px-2.5 py-0.5 rounded-full -mt-3 relative z-10">🔎 Teka-teki ${idx + 1}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+              ${q.options.map((o, i) => `
+                <button class="w6-opt tap-target bg-white border-3 border-[#CFE2EE] rounded-3xl p-3.5 flex items-center gap-3 text-left shadow-sm" data-id="${o.id}">
+                  <span class="w-10 h-10 rounded-xl bg-[#E8F4FC] text-[#2C648C] font-black text-lg flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+                  <div class="w6-art w-16 h-16 flex-shrink-0 flex items-center justify-center">${SVG.bodyIcon(o.id, true)}</div>
+                  <span class="font-black text-base text-slate-700">${o.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.w6-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.id === q.answer) {
+              state.locked = true;
+              btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+              const artBox = btn.querySelector('.w6-art');
+              if (artBox) artBox.innerHTML = SVG.bodyIcon(q.answer, false);
+              awardMicroAudio(1, true);
+              showFeedback('🎶 Tepat sekali, Detektif Cermin!', 'good');
+              scheduleAction(() => {
+                if (idx + 1 < qs.length) { idx++; renderQ(); }
+                else { state.highlights.push('🔎 Fokus cepat mengenali petunjuk suara'); runStage6_1(); }
+              }, 1250);
+            } else {
+              onSoftMistake(btn, q.hint);
+            }
+          });
+        });
+      }
+      renderQ();
+    }
+
+    // =========================================================================
+    // 7. GAME INTI USIA 6 TAHUN: "MISI DIRIKU SIAP SD" (3 MINI-STAGE)
+    // =========================================================================
+
+    // --- STAGE 1 (6 TH): KARTU IDENTITAS & KATA + FUNGSI ANGGOTA TUBUH ---
+    function runStage6_1() {
+      state.phase = 'stage_1';
+      setScreen('play');
+      startOptionalTimer6(90);
+
+      // Langkah 1A: Lengkapi Kartu Identitas & Susun Suku Kata Nama Panggilan (KAYSA)
+      const chosenName = { word: 'KAYSA', syls: ['KAY', 'SA'], pool: ['SA', 'KAY', 'MI'] };
+      let sylProgress = [];
+      let pickedHobby = state.profile6.hobby || '🎨 Menggambar';
+      let pickedAvatar = state.profile6.avatar || 'kaysa';
+
+      function getGirlAvatarHTML(styleId) {
+        if (styleId === 'kaysa') {
+          return `<img src="assets/images/age6-avatar.jpg?v=2" alt="Foto Kaysa 6 Tahun" class="art-img art-hero-mirror" />`;
+        }
+        return getMirrorFaceSVG('happy', styleId);
+      }
+
+      function renderCardBuilder(speakIntro = true) {
+        renderStepDots(3, 0);
+        const prompt = 'Stage 1: Lengkapi Kartu Identitasmu! Pilih gaya cermin, susun suku kata nama KAYSA, dan pilih kesukaanmu!';
+        setStageHeader('Stage 1 dari 3', 'Kartu Identitas & Kata', prompt, prompt);
+        if (speakIntro) audio.speak(prompt, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+            <!-- Pratinjau Kartu Identitas -->
+            <div class="bg-[#F3F9FD] border-3 border-[#B8D9EE] rounded-3xl p-4 text-center shadow-sm">
+              <div class="text-xs font-black text-[#3A7096] uppercase tracking-wide mb-2">🪪 Kartu Identitas Siap SD</div>
+              <div id="id-avatar-preview" class="w-28 h-28 mx-auto rounded-full bg-white border-3 border-[#D8EBF7] overflow-hidden">
+                ${getGirlAvatarHTML(pickedAvatar)}
+              </div>
+              <div class="mt-2 font-black text-xl text-slate-800">
+                Nama: <span id="id-name-preview" class="text-[#3A7096]">${sylProgress.length ? sylProgress.join('') : '_ _ _ _ _'}</span>
+              </div>
+              <div class="font-bold text-sm text-slate-600 mt-1">Usia: <strong>6 Tahun</strong></div>
+              <div class="font-bold text-sm text-slate-600 mt-0.5">Hobi: <strong id="id-hobby-preview">${pickedHobby}</strong></div>
+            </div>
+
+            <!-- Kontrol Lengkapi Profil -->
+            <div class="space-y-3 text-left">
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">1. Pilih Gaya Cermin Dirimu:</div>
+                <div class="flex gap-2">
+                  ${[
+                    { id: 'kaysa', lbl: '👧 Kaysa' },
+                    { id: 'hijab', lbl: '🌸 Hijab' },
+                    { id: 'kacamata', lbl: '👓 Kacamata' }
+                  ].map(av => `
+                    <button class="av-pick tap-target flex-1 rounded-2xl border-2 font-extrabold text-xs px-2 py-2 ${
+                      pickedAvatar === av.id ? 'bg-[#E6F2FA] border-[#4E93C2] text-[#244A66]' : 'bg-white border-slate-200 text-slate-600'
+                    }" data-av="${av.id}">${av.lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">2. Susun Suku Kata Namaku: <span class="text-[#3A7096]">KAY - SA</span></div>
+                <div id="syl-buttons" class="flex gap-2">
+                  ${chosenName.pool.map(s => {
+                    const used = sylProgress.includes(s);
+                    return `<button class="syl-pick tap-target flex-1 btn-warm-sky rounded-2xl font-black text-xl" ${used ? 'disabled style="opacity:0.4;"' : ''}>${s}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-black text-slate-600 mb-1.5">3. Pilih Kesukaanmu:</div>
+                <div class="flex flex-wrap gap-2">
+                  ${['🎨 Menggambar', '📖 Membaca', '⚽ Bermain Bola'].map(hb => `
+                    <button class="hb-pick tap-target px-3 py-2 rounded-2xl border-2 font-extrabold text-xs ${
+                      pickedHobby === hb ? 'bg-[#E8F5ED] border-[#4FA373] text-[#256340]' : 'bg-white border-slate-200 text-slate-600'
+                    }" data-hb="${hb}">${hb}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button id="btn-id-next" class="hidden w-full tap-target btn-warm-sage rounded-2xl font-black text-base py-3 mt-1">
+                ✅ Kartu Siap! Lanjut Cocokkan Anggota Tubuh ➡️
+              </button>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.av-pick').forEach(b => b.addEventListener('click', () => {
+          pickedAvatar = b.dataset.av;
+          state.profile6.avatar = pickedAvatar;
+          audio.playHarmonicTap();
+          renderCardBuilder(false);
+        }));
+
+        stage.querySelectorAll('.hb-pick').forEach(b => b.addEventListener('click', () => {
+          pickedHobby = b.dataset.hb;
+          state.profile6.hobby = pickedHobby;
+          audio.playHarmonicTap();
+          renderCardBuilder(false);
+        }));
+
+        const checkReady = () => {
+          if (sylProgress.length === chosenName.syls.length) {
+            state.profile6.name = chosenName.word;
+            document.getElementById('btn-id-next').classList.remove('hidden');
+          }
+        };
+        checkReady();
+
+        stage.querySelectorAll('.syl-pick').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (sylProgress.length >= chosenName.syls.length) return;
+            const syl = btn.textContent;
+            const expected = chosenName.syls[sylProgress.length];
+            if (syl === expected) {
+              sylProgress.push(syl);
+              btn.disabled = true;
+              btn.style.opacity = '0.4';
+              document.getElementById('id-name-preview').textContent = sylProgress.join('');
+              awardMicroAudio(1);
+              if (sylProgress.length === chosenName.syls.length) {
+                showFeedback(`🌟 Bagus! Suku kata tersusun menjadi ${chosenName.word}!`, 'good');
+                audio.speak(`Hebat! Namanya tersusun menjadi Kaysa! Sekarang ketuk tombol lanjut ya!`, 6);
+                checkReady();
+              } else {
+                audio.speak(syl === 'KAY' ? 'kai' : syl.toLowerCase(), 6);
+              }
+            } else {
+              onSoftMistake(btn, `Untuk nama Kaysa, coba cari suku kata ${expected === 'KAY' ? 'kai' : expected.toLowerCase()} dulu ya!`);
+            }
+          });
+        });
+
+        document.getElementById('btn-id-next').addEventListener('click', () => {
+          renderBodyFunctionQuiz();
+        });
+      }
+
+      // Langkah 1B: Kuis Pilihan Ganda Literasi & Penalaran Panca Indra (Upgrade Level 6 Th!)
+      function renderBodyFunctionQuiz() {
+        const letters = ['A', 'B', 'C', 'D'];
+        const bq = [
+          {
+            badge: '🔤 Literasi Suku Kata',
+            visual: `<div class="bg-[#EEF7FC] border-2 border-[#B8D9EE] rounded-2xl px-6 py-3 font-black text-2xl sm:text-3xl tracking-widest text-[#244A66]">TE - LI - NGA</div>`,
+            text: 'Soal 1: Kata "TE-LI-NGA" terdiri dari berapa suku kata?',
+            answer: '3',
+            opts: [
+              { id: '2', lbl: '2 suku kata' },
+              { id: '3', lbl: '3 suku kata' },
+              { id: '4', lbl: '4 suku kata' },
+              { id: '1', lbl: '1 suku kata' }
+            ],
+            hint: 'Yuk tepuk tangan pelan sambil mengeja: TE (1), LI (2), NGA (3)!',
+            win: 'Tepat! Kata TE-LI-NGA punya 3 suku kata!'
+          },
+          {
+            badge: '👀 Huruf Awal & Fungsi',
+            visual: `<div class="w-20 h-20">${SVG.bodyIcon('mata', false)}</div>`,
+            text: 'Soal 2: Bagian tubuh yang diawali huruf M dan digunakan untuk membaca buku cerita adalah...',
+            answer: 'mata',
+            opts: [
+              { id: 'mulut', lbl: 'Mulut' },
+              { id: 'mata', lbl: 'Mata' },
+              { id: 'hidung', lbl: 'Hidung' },
+              { id: 'kaki', lbl: 'Kaki' }
+            ],
+            hint: 'Cari kata yang diawali huruf M dan berfungsi untuk melihat huruf di buku!',
+            win: 'Hebat! MATA diawali huruf M dan dipakai membaca buku!'
+          },
+          {
+            badge: '🧠 Penalaran Indra Aman',
+            visual: `<div class="w-20 h-20">${SVG.sceneSvg('makan_siang')}</div>`,
+            text: 'Soal 3: Sup di mangkuk masih berasap. Cara paling aman merasakan apakah sup masih terlalu panas adalah...',
+            answer: 'kulit',
+            opts: [
+              { id: 'kulit', lbl: 'Mendekatkan punggung tangan pelan untuk merasakan uap' },
+              { id: 'langsung', lbl: 'Langsung meminumnya sekaligus tanpa ditiup' },
+              { id: 'telinga', lbl: 'Mendengarkan sup memakai telinga' },
+              { id: 'rambut', lbl: 'Menyentuhnya memakai rambut' }
+            ],
+            hint: 'Kulit tangan kita bisa merasakan hangatnya uap dari jarak aman tanpa menyentuh air panas!',
+            win: 'Cerdas! Indra peraba di kulit tangan membantu kita mengecek hangatnya sup dengan aman!'
+          },
+          {
+            badge: '✨ Merawat Panca Indra',
+            visual: `<div class="w-20 h-20">${SVG.sceneSvg('Membaca')}</div>`,
+            text: 'Soal 4: Agar mata Kaysa tetap sehat saat membaca buku di rumah, sebaiknya membaca di tempat yang...',
+            answer: 'terang',
+            opts: [
+              { id: 'gelap', lbl: 'Gelap sambil tiduran di kasur' },
+              { id: 'terang', lbl: 'Terang dengan duduk tegak dan jarak baca nyaman' },
+              { id: 'dekat', lbl: 'Sangat dekat sampai menempel ke mata' },
+              { id: 'lari', lbl: 'Sambil berlari keliling ruangan' }
+            ],
+            hint: 'Mata butuh cahaya yang cukup terang dan posisi duduk rapi agar tidak cepat lelah!',
+            win: 'Pintar sekali! Membaca di tempat terang sambil duduk rapi menjaga kesehatan mata!'
+          }
+        ];
+        let bIdx = 0;
+
+        function showBQ() {
+          const item = bq[bIdx];
+          state.locked = false;
+          renderStepDots(bq.length + 1, bIdx + 1);
+          setStageHeader(`Stage 1 • Pilihan Ganda (${bIdx + 1}/${bq.length})`, 'Literasi & Panca Indra', item.text, item.text);
+          audio.speak(item.text, 6);
+
+          const stage = document.getElementById('play-stage');
+          stage.innerHTML = `
+            <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+              <div class="flex flex-col items-center gap-2">
+                <span class="bg-[#E8F4FC] text-[#2B648C] font-black text-xs px-3.5 py-1 rounded-full">${item.badge}</span>
+                ${item.visual}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                ${item.opts.map((o, i) => `
+                  <button class="bq-btn tap-target bg-white border-3 border-[#CFE2EE] rounded-2xl p-3.5 flex items-center gap-3 text-left shadow-sm" data-id="${o.id}">
+                    <span class="w-10 h-10 rounded-xl bg-[#E8F4FC] text-[#2B648C] font-black text-lg flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+                    <span class="font-black text-sm sm:text-base text-slate-700 leading-snug">${o.lbl}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          stage.querySelectorAll('.bq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (state.locked) return;
+              if (btn.dataset.id === item.answer) {
+                state.locked = true;
+                btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+                awardMicroAudio(1, true);
+                showFeedback(`✅ ${item.win}`, 'good');
+                audio.speak(item.win, 6);
+                scheduleAction(() => {
+                  if (bIdx + 1 < bq.length) { bIdx++; showBQ(); }
+                  else { state.highlights.push('🪪 Menjawab pilihan ganda literasi & panca indra'); runStage6_2(); }
+                }, 1700);
+              } else {
+                onSoftMistake(btn, item.hint);
+              }
+            });
+          });
+        }
+        showBQ();
+      }
+
+      renderCardBuilder();
+    }
+
+    // --- STAGE 2 (6 TH): NUMERASI & SOAL CERITA PILIHAN GANDA SIAP SD ---
+    function runStage6_2() {
+      state.phase = 'stage_2';
+      setScreen('play');
+      startOptionalTimer6(90);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const tasks = [
+        {
+          mode: 'add', a: 3, b: 2, kind: 'buku', answer: '5',
+          label: 'Penjumlahan Buku Tulis',
+          prompt: 'Soal 1: Di tas Kaysa ada 3 buku tulis, lalu Ibu menambahkan 2 buku tulis lagi. Berapa jumlah buku tulis Kaysa sekarang?',
+          bg: '#EEF7FC', border: '#B9DAEE',
+          options: [
+            { id: '4', lbl: '4 buku tulis' },
+            { id: '5', lbl: '5 buku tulis' },
+            { id: '6', lbl: '6 buku tulis' },
+            { id: '7', lbl: '7 buku tulis' }
+          ],
+          hint: 'Coba ketuk semua buku tulisnya satu per satu: 3 ditambah 2 jadi berapa ya?',
+          win: 'Hebat! 3 buku ditambah 2 buku sama dengan 5 buku tulis!'
+        },
+        {
+          mode: 'sub', total: 6, cross: 2, kind: 'pensil', answer: '4',
+          label: 'Pengurangan Pensil Warna',
+          prompt: 'Soal 2: Kaysa membawa 6 pensil warna, lalu meminjamkan 2 pensil ke teman sebangku. Berapa pensil warna yang masih ada di kotak Kaysa?',
+          bg: '#FFF8EC', border: '#EDD39E',
+          options: [
+            { id: '3', lbl: '3 pensil warna' },
+            { id: '4', lbl: '4 pensil warna' },
+            { id: '5', lbl: '5 pensil warna' },
+            { id: '2', lbl: '2 pensil warna' }
+          ],
+          hint: 'Hitung pensil warna yang tidak bertanda dipinjam: 6 dikurangi 2 ya!',
+          win: 'Keren! 6 pensil dikurangi 2 yang dipinjam, sisanya 4 pensil warna!'
+        },
+        {
+          mode: 'add', a: 4, b: 3, kind: 'bintang', answer: '7',
+          label: 'Penjumlahan Stiker Bintang',
+          prompt: 'Soal 3: Kemarin Kaysa mendapat 4 stiker bintang, hari ini mendapat 3 stiker bintang lagi. Berapa jumlah semua stiker bintang Kaysa?',
+          bg: '#FFF3F7', border: '#F2C6D6',
+          options: [
+            { id: '6', lbl: '6 stiker bintang' },
+            { id: '7', lbl: '7 stiker bintang' },
+            { id: '8', lbl: '8 stiker bintang' },
+            { id: '5', lbl: '5 stiker bintang' }
+          ],
+          hint: 'Ayo ketuk seluruh stiker bintangnya pelan-pelan: 4 ditambah 3 berapa ya?',
+          win: 'Mantap! 4 stiker ditambah 3 stiker semuanya ada 7 stiker bintang!'
+        },
+        {
+          mode: 'compare', leftCount: 5, leftKind: 'buku', leftName: 'Buku Tulis',
+          rightCount: 3, rightKind: 'penghapus', rightName: 'Penghapus',
+          answer: 'buku',
+          label: 'Membandingkan Jumlah',
+          prompt: 'Soal 4: Kaysa punya 5 buku tulis dan 3 penghapus. Perlengkapan mana yang jumlahnya LEBIH BANYAK?',
+          bg: '#EFF8F2', border: '#B5DFC4',
+          options: [
+            { id: 'penghapus', lbl: 'Penghapus (3 buah)' },
+            { id: 'buku', lbl: 'Buku Tulis (5 buah)' },
+            { id: 'sama', lbl: 'Jumlahnya sama banyak' },
+            { id: 'nol', lbl: 'Tidak ada yang lebih banyak' }
+          ],
+          hint: 'Bandingkan angka 5 dan angka 3: angka mana yang lebih besar?',
+          win: 'Tepat sekali! 5 lebih banyak daripada 3, jadi Buku Tulis yang lebih banyak!'
+        }
+      ];
+      let idx = 0;
+
+      function buildVisualBoard(t) {
+        if (t.mode === 'add') {
+          const groupA = Array.from({ length: t.a }, (_, i) => `
+            <button class="cnt-obj tap-target relative bg-white rounded-2xl p-2.5 border-2 border-white shadow-sm">${SVG.countItem(t.kind, i)}</button>
+          `).join('');
+          const groupB = Array.from({ length: t.b }, (_, i) => `
+            <button class="cnt-obj tap-target relative bg-white rounded-2xl p-2.5 border-2 border-white shadow-sm">${SVG.countItem(t.kind, t.a + i)}</button>
+          `).join('');
+          return `
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <div class="flex flex-wrap justify-center gap-2 bg-white/60 p-2.5 rounded-2xl">${groupA}</div>
+              <span class="w-11 h-11 rounded-full bg-[#4E93C2] text-white font-black text-2xl flex items-center justify-center shadow">+</span>
+              <div class="flex flex-wrap justify-center gap-2 bg-white/60 p-2.5 rounded-2xl">${groupB}</div>
+            </div>
+          `;
+        }
+        if (t.mode === 'sub') {
+          return `
+            <div class="flex flex-wrap justify-center gap-2.5">
+              ${Array.from({ length: t.total }, (_, i) => {
+                const isLent = i >= t.total - t.cross;
+                return `
+                  <button class="${isLent ? 'opacity-45 border-dashed border-[#E08A74]' : 'cnt-obj border-white'} tap-target relative bg-white rounded-2xl p-2.5 border-2 shadow-sm">
+                    ${SVG.countItem(t.kind, i)}
+                    ${isLent ? `<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#F0A16A] text-white text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap">Dipinjam</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+        // compare
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+            <div class="bg-white/75 rounded-2xl p-3 text-center">
+              <div class="font-black text-xs text-[#2B648C] mb-2">${t.leftName} (${t.leftCount})</div>
+              <div class="flex flex-wrap justify-center gap-1.5">
+                ${Array.from({ length: t.leftCount }, (_, i) => `<div class="scale-90">${SVG.countItem(t.leftKind, i)}</div>`).join('')}
+              </div>
+            </div>
+            <div class="bg-white/75 rounded-2xl p-3 text-center">
+              <div class="font-black text-xs text-[#A35270] mb-2">${t.rightName} (${t.rightCount})</div>
+              <div class="flex flex-wrap justify-center gap-1.5">
+                ${Array.from({ length: t.rightCount }, (_, i) => `<div class="scale-90">${SVG.countItem(t.rightKind, i)}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTask() {
+        const t = tasks[idx];
+        state.locked = false;
+        let tapped = 0;
+        renderStepDots(tasks.length, idx);
+        setStageHeader(`Stage 2 • Pilihan Ganda (${idx + 1}/${tasks.length})`, t.label, t.prompt, t.prompt);
+        audio.speak(t.prompt, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+            <div class="w-full rounded-3xl p-4 border-3 flex flex-col items-center gap-2" style="background:${t.bg}; border-color:${t.border};">
+              ${buildVisualBoard(t)}
+              ${t.mode !== 'compare' ? `<span class="text-xs font-extrabold text-slate-500 mt-1">💡 Tip: Ketuk bendanya untuk membantu berhitung!</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+              ${t.options.map((opt, i) => `
+                <button class="num-opt tap-target bg-white border-3 border-[#CFE2EE] rounded-2xl p-3.5 flex items-center gap-3 text-left shadow-sm" data-ans="${opt.id}">
+                  <span class="w-10 h-10 rounded-xl bg-[#FFF3C4] text-[#6B4E0D] font-black text-lg flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+                  <span class="font-black text-base sm:text-lg text-slate-700">${opt.lbl}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.cnt-obj').forEach(obj => {
+          obj.addEventListener('click', () => {
+            if (state.locked || obj.dataset.hit) return;
+            obj.dataset.hit = '1';
+            tapped++;
+            obj.classList.add('border-[#4FA373]', 'bg-[#E8F5ED]', 'anim-nod');
+            const b = document.createElement('span');
+            b.className = 'absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#4FA373] text-white font-black text-sm flex items-center justify-center shadow anim-pop';
+            b.textContent = tapped;
+            obj.appendChild(b);
+            audio.playHarmonicTap();
+            audio.speak(String(tapped), 6);
+          });
+        });
+
+        stage.querySelectorAll('.num-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.ans === t.answer) {
+              state.locked = true;
+              btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+              awardMicroAudio(1, true);
+              showFeedback(`🎉 ${t.win}`, 'good');
+              audio.speak(t.win, 6);
+              scheduleAction(() => {
+                if (idx + 1 < tasks.length) { idx++; renderTask(); }
+                else { state.highlights.push('➕ Menyelesaikan soal cerita numerasi pilihan ganda'); runStage6_3(); }
+              }, 1750);
+            } else {
+              onSoftMistake(btn, t.hint);
+            }
+          });
+        });
+      }
+      renderTask();
+    }
+
+    // --- STAGE 3 (6 TH): LOGIKA URUTAN, KEMANDIRIAN & EMOSI (PILIHAN GANDA A/B/C/D) ---
+    function runStage6_3() {
+      state.phase = 'stage_3';
+      setScreen('play');
+      startOptionalTimer6(90);
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Bagian 3A: 2 Soal Pilihan Ganda Logika Urutan & Kemandirian Sekolah
+      const logicQs = [
+        {
+          sceneArt: SVG.selfCareArt('berangkat'),
+          prompt: 'Soal 1: Setelah pulang sekolah dan sampai di depan pintu rumah, urutan kegiatan mandiri yang paling tepat adalah...',
+          choices: [
+            { text: 'Langsung tidur memakai seragam lalu baru makan', ok: false },
+            { text: 'Ucap salam & lepas sepatu → cuci tangan & kaki → ganti baju & makan siang', ok: true },
+            { text: 'Main keluar rumah dulu tanpa melepas sepatu sekolah', ok: false },
+            { text: 'Makan siang dulu dengan tangan kotor lalu cuci tangan', ok: false }
+          ],
+          hint: 'Ingat urutan bersih dan rapi: ucap salam dan lepas sepatu dulu, cuci tangan dan kaki, lalu ganti baju dan makan!',
+          win: 'Tepat sekali! Urutan pulang sekolahmu sangat mandiri dan menjaga kebersihan!'
+        },
+        {
+          sceneArt: SVG.sceneSvg('rapikan_tas'),
+          prompt: 'Soal 2: Besok pagi Kaysa ada pelajaran menggambar di sekolah. Kapan waktu terbaik untuk menyiapkan buku gambar dan pensil warna di tas?',
+          choices: [
+            { text: 'Malam hari sebelum tidur supaya besok tidak terburu-buru', ok: true },
+            { text: 'Saat sudah sampai di depan gerbang sekolah', ok: false },
+            { text: 'Tidak usah disiapkan dan berharap meminjam teman', ok: false },
+            { text: 'Menunggu bel masuk kelas berbunyi dulu', ok: false }
+          ],
+          hint: 'Menyiapkan tas di malam hari membuat pagi hari terasa tenang dan tidak ada barang tertinggal!',
+          win: 'Hebat! Menyiapkan perlengkapan malam sebelum tidur adalah kebiasaan anak siap SD yang mandiri!'
+        }
+      ];
+
+      function renderLogicQuiz(lIdx) {
+        const lq = logicQs[lIdx];
+        state.locked = false;
+        renderStepDots(4, lIdx);
+        setStageHeader(`Stage 3 • Pilihan Ganda (${lIdx + 1}/4)`, 'Logika & Kemandirian', lq.prompt, lq.prompt);
+        audio.speak(lq.prompt, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+            <div class="bg-[#EEF7FC] border-3 border-[#B8D9EE] rounded-3xl p-3 flex items-center justify-center shadow-sm">${lq.sceneArt}</div>
+            <div class="w-full space-y-2.5">
+              ${lq.choices.map((c, i) => `
+                <button class="lg-btn tap-target w-full bg-white border-3 border-[#DCE6EC] rounded-2xl px-4 py-3 flex items-center gap-3 text-left shadow-sm" data-ok="${c.ok}">
+                  <span class="w-10 h-10 rounded-xl bg-[#E8F4FC] text-[#2B648C] font-black text-lg flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+                  <span class="font-black text-sm sm:text-base text-slate-700 leading-snug">${c.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.lg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.ok === 'true') {
+              state.locked = true;
+              btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+              awardMicroAudio(1, true);
+              showFeedback(`🌟 ${lq.win}`, 'good');
+              audio.speak(lq.win, 6);
+              scheduleAction(() => {
+                if (lIdx + 1 < logicQs.length) renderLogicQuiz(lIdx + 1);
+                else renderEmotionMeta(0);
+              }, 1850);
+            } else {
+              onSoftMistake(btn, lq.hint);
+            }
+          });
+        });
+      }
+
+      // Bagian 3B: 2 Soal Pilihan Ganda Regulasi Emosi (A/B/C/D) + Metakognisi
+      const scenarios = [
+        {
+          sceneArt: SVG.sceneSvg('pinjam_pensil'),
+          prompt: 'Soal 3: Teman sebangkumu lupa membawa pensil warna saat jam menggambar dan terlihat sedih. Sikap terbaik Kaysa adalah...',
+          choices: [
+            { text: 'Menyembunyikan kotak pensil supaya tidak dipinjam', ok: false },
+            { text: 'Berbagi pensil warna dan memakainya bergantian dengan ramah', ok: true },
+            { text: 'Mengejek teman karena lupa membawa pensil', ok: false },
+            { text: 'Membiarkannya sedih dan tidak mau bicara dengannya', ok: false }
+          ],
+          hint: 'Kalau kita berbagi pensil warna dengan ramah, teman jadi senang dan bisa ikut menggambar!',
+          metaPrompt: 'Hebat! Kamu memilih berbagi pensil warna karena...',
+          metaChoices: [
+            { icon: '💛', label: 'Berbagi membuat teman ikut senang' },
+            { icon: '🤝', label: 'Kita saling membantu di dalam kelas' }
+          ]
+        },
+        {
+          sceneArt: SVG.sceneSvg('kalah_main'),
+          prompt: 'Soal 4: Tim bermainmu belum menang saat lomba estafet di sekolah dan hatimu terasa sedih. Sikap paling bijaksana adalah...',
+          choices: [
+            { text: 'Marah dan menyalahkan teman satu tim', ok: false },
+            { text: 'Pergi meninggalkan barisan sambil berteriak', ok: false },
+            { text: 'Memberi selamat ke teman & tetap semangat berlatih lagi', ok: true },
+            { text: 'Tidak mau berteman lagi dengan tim yang menang', ok: false }
+          ],
+          hint: 'Saat belum menang, memberi selamat dan tetap semangat menunjukkan sikap sportif yang hebat!',
+          metaPrompt: 'Keren! Kamu memilih tetap sportif dan semangat karena...',
+          metaChoices: [
+            { icon: '💪', label: 'Yang terpenting berani mencoba & bermain jujur' },
+            { icon: '😊', label: 'Kita bisa berlatih lagi agar makin kompak' }
+          ]
+        }
+      ];
+
+      function renderEmotionMeta(sIdx) {
+        const sc = scenarios[sIdx];
+        state.locked = false;
+        renderStepDots(4, sIdx + 2);
+        setStageHeader(`Stage 3 • Pilihan Ganda (${sIdx + 3}/4)`, 'Mengelola Emosi & Empati', sc.prompt, sc.prompt);
+        audio.speak(sc.prompt, 6);
+
+        const stage = document.getElementById('play-stage');
+        stage.innerHTML = `
+          <div class="w-full max-w-2xl flex flex-col items-center gap-4">
+            <div class="bg-[#F3F0FA] border-3 border-[#CFC4EC] rounded-3xl p-3 flex items-center justify-center shadow-sm">${sc.sceneArt}</div>
+            <div id="emo-choices" class="w-full space-y-2.5">
+              ${sc.choices.map((c, i) => `
+                <button class="emo-btn tap-target w-full bg-white border-3 border-[#DCE6EC] rounded-2xl px-4 py-3 flex items-center gap-3 text-left shadow-sm" data-ok="${c.ok}">
+                  <span class="w-10 h-10 rounded-xl bg-[#F1ECFD] text-[#5C4B9E] font-black text-lg flex items-center justify-center flex-shrink-0">${letters[i]}</span>
+                  <span class="font-black text-sm sm:text-base text-slate-700 leading-snug">${c.text}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Panel Metakognisi Singkat ("Kamu memilih itu karena...") -->
+            <div id="meta-panel" class="hidden w-full bg-[#FFF9EB] border-2 border-[#EBD293] rounded-3xl p-4 text-center anim-pop">
+              <div class="font-black text-base text-[#5E471C] mb-3">💭 ${sc.metaPrompt}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${sc.metaChoices.map(m => `
+                  <button class="meta-btn tap-target bg-white border-2 border-[#E3C67C] rounded-2xl p-3 font-extrabold text-sm text-[#4E3B16] flex items-center justify-center gap-2">
+                    <span class="text-2xl">${m.icon}</span>
+                    <span>${m.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('.emo-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (btn.dataset.ok === 'true') {
+              state.locked = true;
+              btn.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]', 'anim-nod');
+              awardMicroAudio(1, true);
+              document.getElementById('meta-panel').classList.remove('hidden');
+              audio.speak(sc.metaPrompt, 6);
+            } else {
+              onSoftMistake(btn, sc.hint);
+            }
+          });
+        });
+
+        stage.querySelectorAll('.meta-btn').forEach(mb => {
+          mb.addEventListener('click', () => {
+            mb.classList.add('bg-[#E8F5ED]', 'border-[#4FA373]');
+            stage.querySelectorAll('.meta-btn').forEach(x => x.disabled = true);
+            audio.playHarmonicTap();
+            const reason = mb.textContent.trim();
+            showFeedback(`🌟 Hebat sekali! Pilihanmu bijaksana: "${reason}"`, 'good');
+            audio.speak(`Pilihan yang sangat bijaksana! ${reason}!`, 6);
+            scheduleAction(() => {
+              if (sIdx + 1 < scenarios.length) renderEmotionMeta(sIdx + 1);
+              else {
+                state.highlights.push('🏠 Menjawab pilihan ganda logika mandiri & mengelola emosi');
+                showVoiceSummary();
+              }
+            }, 1900);
+          });
+        });
+      }
+
+      renderLogicQuiz(0);
+    }
+
+    // =========================================================================
+    // 8. LAYAR REKAP SKOR SUARA & APRESIASI AKHIR (voice_score_summary)
+    // =========================================================================
+    function showVoiceSummary() {
+      state.phase = 'voice_score_summary';
+      setScreen('voice_score_summary');
+
+      // Tentukan 3 Tingkat Badge Audio (tanpa penilaian angka dingin/gagal)
+      let tier = 1;
+      if (state.mistakes <= 1) tier = 3;
+      else if (state.mistakes <= 4) tier = 2;
+      else tier = 1;
+
+      const badges = [
+        { level: 1, icon: '🎵', title: 'Suara Hangat', sub: 'Eksplorasi penuh dengan penuh semangat!' },
+        { level: 2, icon: '🎶', title: 'Melodi Ceria', sub: 'Mandiri dengan ketepatan yang sangat baik!' },
+        { level: 3, icon: '🎼', title: 'Simfoni Hebat', sub: 'Tuntas, tenang, dan konsisten dari awal sampai akhir!' }
+      ];
+      const earned = badges.find(b => b.level === tier);
+
+      document.getElementById('summary-badge-icon').innerHTML = SVG.badgeMedallionArt();
+      document.getElementById('summary-badge-title').textContent = earned.title;
+      document.getElementById('summary-badge-sub').textContent = earned.sub;
+
+      document.getElementById('badge-tiers').innerHTML = badges.map(b => {
+        const active = b.level === tier;
+        return `
+          <div class="rounded-2xl p-2.5 border-2 ${
+            active ? 'bg-[#FFF3C4] border-[#E0A82E] scale-105 shadow-sm' : 'bg-white/70 border-slate-200 opacity-55'
+          }">
+            <div class="text-2xl">${b.icon}</div>
+            <div class="font-black text-xs text-slate-700 mt-1">${b.title}</div>
+          </div>
+        `;
+      }).join('');
+
+      const story = state.age === 4
+        ? `Keren, ${state.profile4.name}! Kamu mengumpulkan ${state.notesCollected} nada hangat hari ini dan meraih ${earned.title}. Tadi kamu hebat saat menirukan ekspresi di cermin, mengenal identitas dirimu, menyusun wajah, menebak huruf awal, berhitung 1 sampai 5, mengenali suara panca indra, dan merawat dirimu!`
+        : `Keren, ${state.profile6.name}! Kamu mengumpulkan ${state.notesCollected} nada ceria hari ini dan meraih ${earned.title}. Tadi kamu hebat saat menirukan ekspresi di cermin, menjadi detektif suara, melengkapi kartu identitas, menghitung perlengkapan sekolah, menyusun rutinitas pulang sekolah, dan mengelola perasaan dengan tenang!`;
+
+      document.getElementById('summary-story-text').textContent = story;
+      document.getElementById('summary-highlights').innerHTML = state.highlights.map(h =>
+        `<span class="bg-white border border-[#CBE4D5] text-[#2F6F4B] font-extrabold text-xs px-3 py-1.5 rounded-full">${h}</span>`
+      ).join('');
+
+      const playStory = () => {
+        audio.playBadgeConcert(tier);
+        setTimeout(() => audio.speak(story, state.age), 650);
+      };
+
+      const replayBtn = document.getElementById('btn-replay-story');
+      replayBtn.onclick = playStory;
+      playStory();
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI EVENT & KONTROL GLOBAL
+    // =========================================================================
+    document.getElementById('home-mirror-face').innerHTML = SVG.heroMirror();
+    let homeExprIdx = -1;
+    const homeExprs = ['happy', 'surprised', 'sleepy'];
+    document.getElementById('home-mirror-btn').addEventListener('click', () => {
+      audio.ensureCtx();
+      homeExprIdx = (homeExprIdx + 1) % (homeExprs.length + 1);
+      document.getElementById('home-mirror-face').innerHTML =
+        homeExprIdx === homeExprs.length ? SVG.heroMirror() : getMirrorFaceSVG(homeExprs[homeExprIdx], 'anak1');
+      audio.playHarmonicTap();
+      spawnFloatingNote('✨');
+      audio.speak('Halo teman kecil! Aku Cermin Ajaib Diriku. Yuk pilih jalur usiamu di bawah!', 4);
+    });
+
+    document.getElementById('select-age-4').addEventListener('click', () => startTrack(4));
+    document.getElementById('select-age-6').addEventListener('click', () => startTrack(6));
+
+    document.getElementById('nav-home').addEventListener('click', () => {
+      state.phase = 'home_age_select';
+      setScreen('home_age_select');
+    });
+    document.getElementById('btn-prev-stage').addEventListener('click', goBackStage);
+    document.getElementById('btn-restart-stage').addEventListener('click', restartCurrentStage);
+    document.getElementById('btn-back-age').addEventListener('click', () => {
+      state.phase = 'home_age_select';
+      setScreen('home_age_select');
+    });
+    document.getElementById('btn-play-again').addEventListener('click', () => startTrack(state.age));
+
+    document.getElementById('btn-replay-prompt').addEventListener('click', () => {
+      audio.playHarmonicTap();
+      audio.speak(state.currentPromptVoice, state.age);
+    });
+
+    // Tombol Mute Khusus BGM (agar skor suara & VO tetap terdengar)
+    document.getElementById('btn-bgm').addEventListener('click', function () {
+      const on = audio.toggleBGM();
+      this.className = `tap-target rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 border-2 ${
+        on ? 'bg-[#EFEAFC] border-[#B9A7EA] text-[#534294]' : 'bg-white/95 border-[#DCE7DF] text-slate-700'
+      }`;
+      this.innerHTML = `🎶 <span class="hidden sm:inline">${on ? 'BGM Nyala' : 'BGM Mati'}</span>`;
+    });
+
+    // Tombol VO & Skor Suara
+    document.getElementById('btn-vo').addEventListener('click', function () {
+      const on = audio.toggleVO();
+      this.className = `tap-target rounded-2xl px-3 py-2 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 border-2 ${
+        on ? 'bg-[#EBF7F0] border-[#9AD2B2] text-[#286643]' : 'bg-white/95 border-slate-300 text-slate-500'
+      }`;
+      this.innerHTML = `${on ? '🔊' : '🔇'} <span class="hidden sm:inline">${on ? 'Suara Aktif' : 'Suara Mati'}</span>`;
+    });
+
+    // Modal Guru & Orang Tua
+    const parentModal = document.getElementById('parent-modal');
+    document.getElementById('btn-parent-menu').addEventListener('click', () => parentModal.classList.remove('hidden'));
+    document.getElementById('close-parent-modal').addEventListener('click', () => parentModal.classList.add('hidden'));
+    parentModal.addEventListener('click', e => { if (e.target === parentModal) parentModal.classList.add('hidden'); });
+
+    document.getElementById('toggle-timer6').addEventListener('click', function () {
+      state.timer6Enabled = !state.timer6Enabled;
+      this.textContent = state.timer6Enabled ? 'Aktif' : 'Mati';
+      this.className = `tap-target px-4 py-2 rounded-xl font-black text-sm ${
+        state.timer6Enabled ? 'bg-[#4FA373] text-white' : 'bg-slate-200 text-slate-700'
+      }`;
+      if (!state.timer6Enabled) stopTimer6();
+    });
+  </script>
+</body>
+</html>
